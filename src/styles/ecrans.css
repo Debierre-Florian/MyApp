@@ -189,6 +189,7 @@ small.promo-mini { color: var(--vert); font-weight: 550; }
 .heros h1 { font-size: clamp(2.6rem, 1.5rem + 4.6vw, 4.9rem); font-weight: 750; line-height: 0.98; letter-spacing: -0.04em; }
 .heros-texte > p:first-of-type { font-size: 1.2rem; color: var(--encre-2); }
 .heros-choix { display: flex; flex-wrap: wrap; gap: 8px; min-height: 40px; }
+.heros-choix .note { align-self: center; }
 .heros-choix svg { width: 15px; height: 15px; color: var(--encre-2); }
 .heros-resultats { display: grid; gap: 14px; align-content: start; padding: 20px; border-radius: 26px; background: var(--verre); }
 .vitrine h2 { font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem); }

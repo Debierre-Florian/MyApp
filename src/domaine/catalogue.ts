@@ -87,7 +87,7 @@ export function trouverIngredient(texte: string): Ingredient | undefined {
 const PREPARATIONS = new Set(
   ('sauce chips mousse soupe veloute tarte tartelette gateau biscuit croquette pizza boisson sirop preparation melange ' +
     'plat saveur gout arome bonbon confiserie cassolette terrine rillette pate mini roule cracker poudre mix infusion the ' +
-    'capsule fondue special speciale cola cafe biere vin bavarois liqueur vodka cocktail bouquet bougie mochi nougat praline dessert panna').split(' '),
+    'capsule fondue special speciale cola jus pur nectar cafe biere vin bavarois liqueur vodka cocktail bouquet bougie mochi nougat praline dessert panna').split(' '),
 );
 
 /** Comme trouverIngredient, mais prudent : pour les libellés commerciaux des promos. */

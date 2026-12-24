@@ -15,6 +15,7 @@ import { estNatif } from '../natif/stockage';
 const exemple = (ref: string, dans: number): Produit => ({
   id: ref, ref, nom: ingredient(ref)!.nom, quantite: '', lieu: 'frigo', ajout: jour(), peremption: ajouterJours(jour(), dans),
 });
+const EXEMPLE: { nom: string; ref: string | null }[] = ['oeuf', 'courgette', 'feta'].map((id) => ({ nom: ingredient(id)!.nom, ref: id }));
 const APK = 'https://github.com/Debierre-Florian/MyApp/releases/tag/android-test';
 
 /** Page d'accueil du site : on essaie avant de lire. Ce qui est saisi ici devient le frigo. */
@@ -22,7 +23,9 @@ export function Vitrine() {
   const { demarre } = useEtat();
   const navigate = useNavigate();
   const { toutes } = useMesPromos();
-  const [choix, setChoix] = useState<{ nom: string; ref: string | null }[]>(['oeuf', 'courgette', 'feta'].map((id) => ({ nom: ingredient(id)!.nom, ref: id })));
+  const [choix, setChoix] = useState<{ nom: string; ref: string | null }[]>(EXEMPLE);
+  // L'exemple s'efface à la première saisie et n'entre jamais dans le vrai frigo.
+  const enExemple = choix === EXEMPLE;
   const propositions = useMemo(
     () => toutProposer(choix.map((c) => creerProduit(c)), interditsDuFoyer([])).filter((p) => p.utilises.length > 0).slice(0, 3),
     [choix],
@@ -44,14 +47,16 @@ export function Vitrine() {
             <p>Dites ce qu'il y a dans le frigo, Larder trouve quoi en faire.</p>
             <ChampIngredient label="Un ingrédient que vous avez" placeholder="Courgettes, riz, jambon…" choisir={(c) => setChoix((l) => {
               const nouveaux = c.map((x) => ({ nom: x.nom, ref: x.ref ?? trouverIngredient(x.nom)?.id ?? null }));
+              if (l === EXEMPLE) return nouveaux;
               return [...l, ...nouveaux.filter((n) => !l.some((x) => (n.ref ? x.ref === n.ref : x.nom === n.nom)))];
             })} />
-            <ul className="heros-choix" aria-label="Vos ingrédients">
+            <ul className="heros-choix" aria-label={enExemple ? 'Exemple' : 'Vos ingrédients'}>
+              {enExemple && <li className="note">Par exemple :</li>}
               {choix.map((c) => (
                 <li key={c.ref ?? c.nom}><button className="puce" onClick={() => setChoix((l) => l.filter((x) => x !== c))} aria-label={`Retirer ${c.nom}`}><span aria-hidden>{ingredient(c.ref)?.emoji ?? '📦'}</span> {c.nom} <X aria-hidden /></button></li>
               ))}
             </ul>
-            <button className="bouton principal grand" onClick={choix.length ? garder : ouvrir}>{choix.length ? 'Garder ce frigo' : 'Commencer'} <ArrowRight aria-hidden /></button>
+            <button className="bouton principal grand" onClick={choix.length && !enExemple ? garder : ouvrir}>{!choix.length || enExemple ? (demarre ? 'Revenir à mon frigo' : 'Remplir mon frigo') : demarre ? 'Ajouter à mon frigo' : 'Garder ce frigo'} <ArrowRight aria-hidden /></button>
             <p className="note">Gratuit, sans compte. Vos données restent sur votre appareil.</p>
           </div>
           <div className="heros-resultats" aria-live="polite">

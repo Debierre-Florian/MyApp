@@ -32,7 +32,7 @@ describe('catalogue', () => {
     ["2 Bavettes d'aloyau", 'steak'], ['Jambon supérieur sans nitrite', 'jambon'], ['Tomme de montagne', 'comte'],
     ["Menguy's Beurre de cacahuètes crunchy", 'cacahuete'], ['Yaourt au lait entier', 'yaourt'], ['Patates douces', 'patate-douce'],
     ['Coca-cola sans sucres', undefined], ['Sauce pommes frites', undefined], ['14 pains au chocolat', undefined],
-    ['Chips saveur poulet', undefined], ['Café grains Pérou', undefined],
+    ['Chips saveur poulet', undefined], ['Pur Jus De Pomme', undefined], ["Jus d'orange", 'jus-orange'], ['Café grains Pérou', undefined],
   ])('lit le libellé de promo « %s »', (texte, id) => expect(trouverDansLibelle(texte)?.id).toBe(id));
 
   it('propose pendant la saisie', () => {
