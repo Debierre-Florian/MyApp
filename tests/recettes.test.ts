@@ -50,6 +50,11 @@ describe('propositions', () => {
     expect(toutProposer(base, rien, J)[0]!.recette.id).toBe('pates-epinards-chevre');
   });
 
+  it("ne met pas en avant une recette sans son ingrédient principal", () => {
+    const trois = toutProposer([p('carotte'), p('riz', 300)], rien, J).slice(0, 3);
+    for (const v of trois) expect(v.lignes[0]!.dispo, v.recette.id).toBe(true);
+  });
+
   it("n'utilise pas une viande dépassée, mais tolère un légume de la veille", () => {
     expect(proposer(recette('poulet-moutarde')!, [p('poulet', -1)], rien, J)!.utilises).toEqual([]);
     expect(proposer(omelette, [p('champignon', -1)], rien, J)!.utilises).toHaveLength(1);

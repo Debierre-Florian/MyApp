@@ -163,7 +163,9 @@ export function proposer(r: Recette, produits: Produit[], non: Interdits, aujour
   const couverture = utiles.length ? 1 - manquants.length / utiles.length : 0;
   const urgence = aSauver.reduce((s, p) => s + (4 - Math.max(0, joursRestants(p, aujourdhui))) * 5, 0);
   const saison = r.saison ? (r.saison === saisonDe(new Date(`${aujourdhui}T12:00`)) ? 4 : -12) : 0;
-  return { recette: r, lignes, manquants, utilises, aSauver, note: couverture * 100 - manquants.length * 6 + urgence + saison };
+  // Le premier ingrédient écrit fait la recette : un velouté de courge sans courge n'est pas une bonne idée.
+  const principal = utiles[0]?.dispo ? 0 : -30;
+  return { recette: r, lignes, manquants, utilises, aSauver, note: couverture * 100 - manquants.length * 6 + urgence + saison + principal };
 }
 
 export function toutProposer(produits: Produit[], non: Interdits, aujourdhui = jour()): Proposition[] {

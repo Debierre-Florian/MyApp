@@ -40,6 +40,7 @@ Dans [`donnees/recettes.json`](donnees/recettes.json), copiez une recette et cha
 - `saison` (facultatif) : `printemps`, `ete`, `automne` ou `hiver`
 - Un ingrédient s'écrit `identifiant quantité unité`. `/` donne un remplacement possible, ` ?` à la fin le rend facultatif
 - Unités : `g`, `cl`, `cs`, `cc`, `gousse`, `tranche`, `bouquet`, `sachet`, ou rien pour des pièces
+- Écrivez l'ingrédient principal en premier : il pèse plus dans le classement
 - Les identifiants sont dans [`donnees/ingredients.json`](donnees/ingredients.json), où l'on peut aussi en ajouter
 
 Les allergènes et régimes se calculent seuls à partir des ingrédients. `npm test` signale toute erreur.
