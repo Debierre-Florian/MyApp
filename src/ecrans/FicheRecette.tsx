@@ -117,7 +117,7 @@ function Ligne({ l, facteur, promo }: { l: LigneResolue; facteur: number; promo?
 function Bilan({ lignes, idRecette, fermer }: { lignes: LigneResolue[]; idRecette: string; fermer: () => void }) {
   const { prevenir } = useUi();
   const utilises = lignes.flatMap((l) => (l.produit ? [l.produit] : []));
-  const [finis, setFinis] = useState(() => lignes.filter((l) => l.produit && l.choisi.rayon !== 'epicerie').map((l) => l.produit!.id));
+  const [finis, setFinis] = useState(() => lignes.filter((l) => l.produit && !l.facultatif && l.choisi.rayon !== 'epicerie').map((l) => l.produit!.id));
   const valider = () => {
     const annuler = noterCuisinee(idRecette, finis);
     prevenir({ texte: finis.length ? `Bon appétit ! ${finis.length} ${finis.length > 1 ? 'produits retirés' : 'produit retiré'} du frigo.` : 'Bon appétit !', action: { nom: 'Annuler', faire: annuler } });

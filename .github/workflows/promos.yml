@@ -1,0 +1,33 @@
+name: Promos du jour
+# Collecte sans IA, chaque matin. Le résultat va sur la branche « donnees », que lisent le site et les apps.
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: [scripts/promos.mjs, .github/workflows/promos.yml]
+permissions:
+  contents: write
+concurrency: promos
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - name: Reprendre les promos de la veille
+        run: |
+          mkdir -p sortie
+          if git fetch --depth 1 origin donnees; then git show FETCH_HEAD:promos.json > sortie/promos.json; else cp public/promos.json sortie/; fi
+      - run: node scripts/promos.mjs sortie/promos.json
+      - name: Publier
+        run: |
+          cd sortie
+          git init -q -b donnees
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add promos.json
+          git commit -qm "Promos du $(date +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" donnees

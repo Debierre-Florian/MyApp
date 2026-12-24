@@ -24,7 +24,7 @@ export function FicheProduit({ produit: p, fermer }: { produit: Produit; fermer:
 
   return (
     <Fenetre titre={p.nom} fermer={fermer}>
-      <p className="fiche-etat"><span className="emoji" aria-hidden>{i?.emoji ?? '📦'}</span>{p.peremption ? <>À finir : <strong>{libelleReste(joursRestants(p)).toLowerCase()}</strong></> : 'Pas de date suivie'}</p>
+      <p className="fiche-etat"><span className="emoji" aria-hidden>{i?.emoji ?? '📦'}</span>{p.peremption ? <>{depasse ? 'Date dépassée' : 'À finir'} : <strong>{libelleReste(joursRestants(p)).toLowerCase()}</strong></> : 'Pas de date suivie'}</p>
       {depasse && (
         <p className="alerte">{fragile
           ? 'Date dépassée pour un produit fragile : mieux vaut le jeter.'

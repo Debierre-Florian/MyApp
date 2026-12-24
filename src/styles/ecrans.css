@@ -1,6 +1,5 @@
 .titre { display: grid; gap: 6px; margin-bottom: 22px; }
 .titre p { color: var(--encre-2); max-width: 60ch; }
-.titre.avec-action { display: flex; align-items: center; justify-content: space-between; }
 .vide { display: grid; justify-items: center; gap: 14px; padding: 48px 16px; text-align: center; }
 .vide p { max-width: 46ch; color: var(--encre-2); }
 .vide-emoji { font-size: 2.6rem; letter-spacing: 0.1em; }
@@ -14,10 +13,10 @@
 .etagere-pots { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px 8px; padding-bottom: 8px; border-bottom: 5px solid var(--bord); border-radius: 0 0 4px 4px; }
 .etagere.perime, .etagere.urgent { --bord: #ff7a59; }
 .etagere.bientot { --bord: #ffd24a; }
-.pot { display: grid; justify-items: center; align-content: end; gap: 3px; width: 104px; min-height: 108px; padding: 10px 6px 8px; border: 1px solid transparent; border-radius: 13px; background: var(--fond); text-align: center; text-decoration: none; transition: transform 0.15s, border-color 0.15s; }
+.pot { display: grid; justify-items: center; align-content: end; gap: 3px; width: 104px; min-height: 108px; padding: 10px 3px 8px; border: 1px solid transparent; border-radius: 13px; background: var(--fond); text-align: center; text-decoration: none; transition: transform 0.15s, border-color 0.15s; }
 button.pot:hover { transform: translateY(-3px); border-color: var(--encre-2); }
 .pot-emoji { font-size: 2rem; line-height: 1.1; }
-.pot-nom { width: 100%; font-size: 0.9rem; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pot-nom { width: 100%; font-size: 0.88rem; font-weight: 600; line-height: 1.2; overflow-wrap: break-word; hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .pot-reste { font-size: 0.8rem; color: var(--encre-2); }
 .pot.perime, .pot.urgent { background: var(--tomate-fond); }
 .pot.perime .pot-reste, .pot.urgent .pot-reste { color: var(--tomate); font-weight: 600; }
@@ -30,7 +29,7 @@ button.pot:hover { transform: translateY(-3px); border-color: var(--encre-2); }
 /* Accueil */
 .accueil { display: grid; gap: 28px; }
 .accueil .titre { margin: 0; }
-.accueil section { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.accueil > section { display: grid; gap: 14px; align-content: start; min-width: 0; }
 .accueil .lien { justify-self: start; }
 @media (min-width: 1000px) {
   .accueil { grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr); gap: 32px 40px; }
@@ -40,7 +39,7 @@ button.pot:hover { transform: translateY(-3px); border-color: var(--encre-2); }
 
 /* Filtres */
 .filtres { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.filtres input { width: 220px; min-height: 40px; }
+.filtres input { flex: 1 1 220px; max-width: 340px; min-height: 40px; }
 .panneau-filtres { display: grid; gap: 12px; margin-bottom: 18px; }
 .champ-court { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600; }
 .champ-court input { width: 92px; }

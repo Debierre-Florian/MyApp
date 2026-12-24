@@ -46,8 +46,8 @@ export function niveau(restants: number): Niveau {
 
 export function libelleReste(restants: number): string {
   if (restants === Infinity) return 'Sans date';
-  if (restants < -1) return `Dépassé de ${-restants} jours`;
-  if (restants === -1) return 'Dépassé depuis hier';
+  if (restants < -1) return `Depuis ${-restants} jours`;
+  if (restants === -1) return 'Depuis hier';
   if (restants === 0) return "Aujourd'hui";
   if (restants === 1) return 'Demain';
   if (restants <= 60) return `${restants} jours`;

@@ -35,7 +35,7 @@ export function ChampIngredient({ label, placeholder, autoFocus, choisir }: Prop
           id={id}
           value={texte}
           placeholder={placeholder}
-          autoFocus={autoFocus}
+          data-focus={autoFocus || undefined}
           autoComplete="off"
           enterKeyHint="done"
           role="combobox"

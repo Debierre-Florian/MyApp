@@ -16,10 +16,7 @@ export function Frigo() {
 
   return (
     <>
-      <header className="titre avec-action">
-        <h1>Mon frigo</h1>
-        <button className="bouton principal mobile-seul" onClick={ouvrirAjout}><Plus aria-hidden /> Ajouter</button>
-      </header>
+      <header className="titre"><h1>Mon frigo</h1></header>
       {produits.length === 0 ? (
         <div className="vide">
           <p>Rien pour l'instant. Tapez vos produits ou scannez leur code-barres, les dates se remplissent toutes seules.</p>

@@ -7,16 +7,10 @@ permissions:
 jobs:
   verif:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        commande: ['run types', 'test', 'run build:web']
+    if: github.ref_name != 'donnees' && github.ref_name != 'gh-pages'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
       - run: npm ci
-      - run: npm ${{ matrix.commande }}
+      - run: npm run verif

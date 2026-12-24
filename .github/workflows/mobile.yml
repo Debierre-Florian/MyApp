@@ -1,0 +1,57 @@
+name: Apps mobiles
+on:
+  push:
+    branches: [master, refonte]
+    paths-ignore: ['**.md', 'tests/**', 'scripts/promos.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci
+      - run: npm run mobile -- android
+      - name: Construire
+        working-directory: android
+        env:
+          NUMERO_VERSION: ${{ github.run_number }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --console=plain
+          cp app/build/outputs/apk/debug/app-debug.apk ../larder.apk
+      - uses: actions/upload-artifact@v5
+        with: { name: larder-android, path: larder.apk }
+      - name: Mettre à disposition
+        if: github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view android-test > /dev/null 2>&1 || gh release create android-test --prerelease --title "Larder pour Android (version de test)" --notes "Téléchargez larder.apk sur votre téléphone, ouvrez-le et autorisez l'installation."
+          gh release upload android-test larder.apk --clobber
+  ios:
+    # Construction sans signature : prouve que l'app iPhone compile. L'installer demande un compte Apple.
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run mobile -- ios
+      - name: Construire
+        run: |
+          ls -d /Applications/Xcode*.app
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)"
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build | tail -40
+        shell: bash -eo pipefail {0}

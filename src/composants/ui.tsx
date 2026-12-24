@@ -18,6 +18,7 @@ export function Fenetre({ titre, fermer, children, pied }: { titre: string; ferm
   useEffect(() => {
     const d = ref.current!;
     if (!d.open) d.showModal();
+    d.querySelector<HTMLElement>('[data-focus]')?.focus();
     return () => d.close();
   }, []);
   return (
