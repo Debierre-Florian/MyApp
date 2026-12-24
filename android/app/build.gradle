@@ -35,8 +35,6 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix ".test"
-            resValue "string", "app_name", "Larder test"
-            resValue "string", "title_activity_main", "Larder test"
         }
         release {
             minifyEnabled true
