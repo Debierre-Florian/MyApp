@@ -41,7 +41,7 @@ export default function RecettesScreen({ navigation }: Props) {
     confirmer("Vider l'historique", 'Supprimer toutes les recettes consultées, avec leurs notes ?', 'Vider', clearHistorique);
 
   const renderItem = ({ item }: { item: HistoriqueEntry }) => (
-    <TouchableOpacity
+    <TouchableOpacity accessibilityRole="button"
       style={styles.card}
       activeOpacity={0.85}
       onPress={() => navigation.navigate('RecetteDetail', { recipe: item.recipe })}
@@ -84,7 +84,7 @@ export default function RecettesScreen({ navigation }: Props) {
             </Text>
           </View>
           {historique.length > 0 && (
-            <TouchableOpacity onPress={handleClear} style={styles.clearBtn}>
+            <TouchableOpacity accessibilityRole="button" onPress={handleClear} style={styles.clearBtn}>
               <Text style={styles.clearBtnTxt}>VIDER</Text>
             </TouchableOpacity>
           )}
@@ -98,7 +98,7 @@ export default function RecettesScreen({ navigation }: Props) {
           <Text style={styles.emptyDesc}>
             Analysez votre frigo et ouvrez une recette pour la retrouver ici.
           </Text>
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={styles.emptyBtn}
             activeOpacity={0.85}
             onPress={() => navigation.navigate('Home' as never)}

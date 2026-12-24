@@ -25,7 +25,7 @@ import { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useCamera } from '../hooks/useCamera';
 import { RootStackParamList, TabParamList } from './navigator';
-import { COLORS, FONTS, LARGEUR_MAX } from '../constants/theme';
+import { BARRE_ONGLETS, COLORS, FONTS, LARGEUR_MAX } from '../constants/theme';
 import { useProfils, PROFILE_COLORS, COLOR_OPTIONS, type ProfileColor } from '../hooks/useProfils';
 import { useHistorique } from '../hooks/useHistorique';
 import { useAbonnement } from '../hooks/useAbonnement';
@@ -55,7 +55,7 @@ export default function HomeScreen({ navigation }: Props) {
     if (cameraState === 'active' || cameraState === 'captured') {
       navigation.setOptions({ tabBarStyle: { display: 'none' } });
     } else {
-      navigation.setOptions({ tabBarStyle: undefined });
+      navigation.setOptions({ tabBarStyle: BARRE_ONGLETS });
     }
   }, [cameraState, navigation]);
 
@@ -95,7 +95,7 @@ export default function HomeScreen({ navigation }: Props) {
         <StatusBar style="light" />
         <CameraView ref={cameraRef} style={StyleSheet.absoluteFill} facing="back" />
         <SafeAreaView style={styles.cameraTopBar}>
-          <TouchableOpacity onPress={closeCamera} style={styles.cameraCloseBtn}>
+          <TouchableOpacity accessibilityRole="button" onPress={closeCamera} style={styles.cameraCloseBtn}>
             <Text style={styles.cameraCloseTxt}>✕</Text>
           </TouchableOpacity>
           <Text style={styles.cameraHint}>Cadrez votre frigo</Text>
@@ -110,11 +110,11 @@ export default function HomeScreen({ navigation }: Props) {
           </View>
         </View>
         <SafeAreaView style={styles.shutterBar}>
-          <TouchableOpacity onPress={takePicture} style={styles.shutterBtn}>
+          <TouchableOpacity accessibilityRole="button" onPress={takePicture} style={styles.shutterBtn}>
             <View style={styles.shutterInner} />
           </TouchableOpacity>
         </SafeAreaView>
-        <TouchableOpacity onPress={handlePickFromGallery} style={styles.galleryFab}>
+        <TouchableOpacity accessibilityRole="button" onPress={handlePickFromGallery} style={styles.galleryFab}>
           <Text style={styles.galleryFabIcon}>🖼️</Text>
         </TouchableOpacity>
       </View>
@@ -130,10 +130,10 @@ export default function HomeScreen({ navigation }: Props) {
           <Text style={styles.captureTitle}>Photo prise.</Text>
           <Text style={styles.captureSubtitle}>Analyser ce frigo ?</Text>
           <View style={styles.captureActions}>
-            <TouchableOpacity onPress={retake} style={styles.captureSecondaryBtn}>
+            <TouchableOpacity accessibilityRole="button" onPress={retake} style={styles.captureSecondaryBtn}>
               <Text style={styles.captureSecondaryTxt}>Reprendre</Text>
             </TouchableOpacity>
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               onPress={() => {
                 const uri = capturedPhoto.uri;
                 closeCamera();
@@ -170,7 +170,7 @@ export default function HomeScreen({ navigation }: Props) {
               const initial = (p.firstName.trim()[0] || '?').toUpperCase();
               const isActive = p.id === activeId;
               return (
-                <TouchableOpacity
+                <TouchableOpacity accessibilityRole="button"
                   key={p.id}
                   style={[
                     styles.avatarBtn,
@@ -184,7 +184,7 @@ export default function HomeScreen({ navigation }: Props) {
                 </TouchableOpacity>
               );
             })}
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               style={styles.addProfilBtn}
               onPress={() => {
                 if (profils.length >= maxProfils) {
@@ -248,7 +248,7 @@ export default function HomeScreen({ navigation }: Props) {
         </View>
 
         {/* ── Primary CTA ──────────────────────────────────────────────── */}
-        <TouchableOpacity
+        <TouchableOpacity accessibilityRole="button"
           style={styles.primaryBtn}
           onPress={openCamera}
           activeOpacity={0.88}
@@ -265,7 +265,7 @@ export default function HomeScreen({ navigation }: Props) {
 
         {/* ── Secondary CTAs ───────────────────────────────────────────── */}
         <View style={styles.secondaryRow}>
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={styles.secondaryBtn}
             onPress={() => setManualModalVisible(true)}
             activeOpacity={0.8}
@@ -273,7 +273,7 @@ export default function HomeScreen({ navigation }: Props) {
             <Text style={styles.secondaryBtnTxt}>SAISIR</Text>
             <Text style={styles.secondaryBtnSub}>à la main</Text>
           </TouchableOpacity>
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={styles.secondaryBtn}
             onPress={handlePickFromGallery}
             activeOpacity={0.8}
@@ -281,7 +281,7 @@ export default function HomeScreen({ navigation }: Props) {
             <Text style={styles.secondaryBtnTxt}>PHOTO</Text>
             <Text style={styles.secondaryBtnSub}>existante</Text>
           </TouchableOpacity>
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={styles.secondaryBtn}
             onPress={() => navigation.navigate('Ticket')}
             activeOpacity={0.8}
@@ -292,7 +292,7 @@ export default function HomeScreen({ navigation }: Props) {
         </View>
 
         {/* ── Promotions ───────────────────────────────────────────────── */}
-        <TouchableOpacity
+        <TouchableOpacity accessibilityRole="button"
           style={styles.promosBtn}
           onPress={() => navigation.navigate('Promos')}
           activeOpacity={0.8}
@@ -339,7 +339,7 @@ export default function HomeScreen({ navigation }: Props) {
         )}
 
         {/* ── Frigo CTA ────────────────────────────────────────────────── */}
-        <TouchableOpacity
+        <TouchableOpacity accessibilityRole="button"
           style={styles.linkRow}
           onPress={() => navigation.navigate('Frigo')}
           activeOpacity={0.7}
@@ -354,7 +354,7 @@ export default function HomeScreen({ navigation }: Props) {
           <Text style={styles.sectionLabel}>RECETTE DU SOIR</Text>
         </View>
         {historique.length > 0 ? (
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={styles.recipeCard}
             onPress={() => navigation.navigate('RecetteDetail', { recipe: historique[0].recipe })}
             activeOpacity={0.82}
@@ -374,7 +374,7 @@ export default function HomeScreen({ navigation }: Props) {
 
       {/* ── Banner Premium ───────────────────────────────────────────── */}
       {plan === 'gratuit' && (
-        <TouchableOpacity
+        <TouchableOpacity accessibilityRole="button"
           style={styles.premiumBanner}
           onPress={() => navigation.navigate('Abonnement')}
           activeOpacity={0.85}
@@ -401,13 +401,13 @@ export default function HomeScreen({ navigation }: Props) {
               Passez Essentiel ou Premium pour ajouter des profils supplémentaires.
             </Text>
             <View style={styles.modalActions}>
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 onPress={() => setUpgradeProfilVisible(false)}
                 style={styles.modalCancelBtn}
               >
                 <Text style={styles.modalCancelTxt}>Fermer</Text>
               </TouchableOpacity>
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 onPress={() => {
                   setUpgradeProfilVisible(false);
                   navigation.navigate('Abonnement');
@@ -449,7 +449,7 @@ export default function HomeScreen({ navigation }: Props) {
             <Text style={styles.colorLabel}>COULEUR</Text>
             <View style={styles.colorRow}>
               {COLOR_OPTIONS.map((c) => (
-                <TouchableOpacity
+                <TouchableOpacity accessibilityRole="button"
                   key={c}
                   style={[
                     styles.colorDot,
@@ -461,7 +461,7 @@ export default function HomeScreen({ navigation }: Props) {
               ))}
             </View>
             <View style={styles.modalActions}>
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 onPress={() => {
                   setAddProfilVisible(false);
                   setNewFirstName('');
@@ -471,7 +471,7 @@ export default function HomeScreen({ navigation }: Props) {
               >
                 <Text style={styles.modalCancelTxt}>Annuler</Text>
               </TouchableOpacity>
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 onPress={handleAddProfil}
                 style={[styles.modalSubmitBtn, !newFirstName.trim() && styles.modalSubmitDisabled]}
                 disabled={!newFirstName.trim()}
@@ -513,7 +513,7 @@ export default function HomeScreen({ navigation }: Props) {
               autoFocus
             />
             <View style={styles.modalActions}>
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 onPress={() => {
                   setManualModalVisible(false);
                   setIngredientText('');
@@ -522,7 +522,7 @@ export default function HomeScreen({ navigation }: Props) {
               >
                 <Text style={styles.modalCancelTxt}>Annuler</Text>
               </TouchableOpacity>
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 onPress={handleManualSubmit}
                 style={[styles.modalSubmitBtn, !ingredientText.trim() && styles.modalSubmitDisabled]}
                 disabled={!ingredientText.trim()}

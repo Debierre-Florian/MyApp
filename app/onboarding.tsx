@@ -78,7 +78,7 @@ export default function OnboardingScreen() {
       </Text>
       <View style={styles.rule} />
       <Text style={styles.description}>{item.description}</Text>
-      <TouchableOpacity
+      <TouchableOpacity accessibilityRole="button"
         style={styles.button}
         onPress={() =>
           index === slides.length - 1
@@ -99,6 +99,8 @@ export default function OnboardingScreen() {
         renderItem={renderItem}
         keyExtractor={(item) => item.id}
         horizontal
+        style={{ flex: 1 }}
+        contentContainerStyle={{ minHeight: '100%' }}
         pagingEnabled
         showsHorizontalScrollIndicator={false}
         onScroll={handleScroll}
@@ -116,6 +118,7 @@ export default function OnboardingScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.cream },
   slide: {
+    minHeight: '100%',
     flex: 1,
     justifyContent: 'center',
     paddingHorizontal: 32,

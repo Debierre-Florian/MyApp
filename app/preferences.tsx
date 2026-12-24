@@ -47,7 +47,7 @@ function Chip({
   const activeBg =
     tone === 'olive' ? COLORS.olive : tone === 'mustard' ? COLORS.mustard : COLORS.terracotta;
   return (
-    <TouchableOpacity
+    <TouchableOpacity accessibilityRole="button"
       style={[
         styles.chip,
         selected && { backgroundColor: activeBg, borderColor: activeBg },
@@ -68,7 +68,7 @@ function Tag({ label, onRemove, tone }: { label: string; onRemove: () => void; t
   return (
     <View style={[styles.tag, { backgroundColor: bg, borderColor: color }]}>
       <Text style={[styles.tagTxt, { color }]}>{label}</Text>
-      <TouchableOpacity onPress={onRemove} hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
+      <TouchableOpacity accessibilityRole="button" onPress={onRemove} hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
         <Text style={[styles.tagRemove, { color }]}>✕</Text>
       </TouchableOpacity>
     </View>
@@ -103,7 +103,7 @@ function IngredientInput({
           returnKeyType="done"
           autoCapitalize="none"
         />
-        <TouchableOpacity
+        <TouchableOpacity accessibilityRole="button"
           style={[styles.addBtn, !value.trim() && styles.addBtnDisabled]}
           onPress={submit}
           disabled={!value.trim()}
@@ -152,7 +152,7 @@ export default function PreferencesScreen({ navigation }: Props) {
       <StatusBar style="dark" />
 
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
+        <TouchableOpacity accessibilityRole="button" onPress={() => navigation.goBack()} style={styles.backBtn}>
           <Text style={styles.backBtnTxt}>←</Text>
         </TouchableOpacity>
         <View style={styles.headerCenter}>
@@ -302,7 +302,7 @@ export default function PreferencesScreen({ navigation }: Props) {
                   </View>
                 </View>
               )}
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 style={styles.resetLearnedBtn}
                 activeOpacity={0.8}
                 onPress={clearRatings}

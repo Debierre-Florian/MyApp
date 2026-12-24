@@ -71,6 +71,16 @@ export const FONTS = {
 /** Sur grand écran (site web), l'app reste une colonne lisible. */
 export const LARGEUR_MAX = 560;
 
+export const BARRE_ONGLETS = {
+  backgroundColor: COLORS.cream,
+  borderTopWidth: 1,
+  borderTopColor: COLORS.rule,
+  elevation: 0,
+  shadowOpacity: 0,
+  // Sur mobile la hauteur est calculée avec la zone de sécurité de l'appareil.
+  ...(Platform.OS === 'web' && { height: 64, paddingTop: 4 }),
+};
+
 // ─── Spacing & radius ─────────────────────────────────────────────────────────
 export const SPACING = {
   xs: 4,

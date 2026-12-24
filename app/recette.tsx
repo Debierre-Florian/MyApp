@@ -75,7 +75,7 @@ export default function RecetteScreen({ route, navigation }: Props) {
       <StatusBar style="dark" />
 
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
+        <TouchableOpacity accessibilityRole="button" onPress={() => navigation.goBack()} style={styles.backBtn}>
           <Text style={styles.backBtnTxt}>←</Text>
         </TouchableOpacity>
         <Text style={styles.kicker}>RECETTE</Text>
@@ -141,7 +141,7 @@ export default function RecetteScreen({ route, navigation }: Props) {
           {recipe.steps.map((s) => {
             const done = checked.has(s.step);
             return (
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 key={s.step}
                 style={[styles.stepRow, done && styles.stepRowDone]}
                 activeOpacity={0.7}
@@ -161,7 +161,7 @@ export default function RecetteScreen({ route, navigation }: Props) {
         </View>
 
         {checked.size > 0 && (
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={styles.resetBtn}
             activeOpacity={0.8}
             onPress={() => setChecked(new Set())}
@@ -198,7 +198,7 @@ export default function RecetteScreen({ route, navigation }: Props) {
             multiline
             numberOfLines={2}
           />
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={[styles.saveRatingBtn, selectedRating === 0 && styles.saveRatingBtnDisabled]}
             activeOpacity={0.8}
             onPress={handleSaveRating}

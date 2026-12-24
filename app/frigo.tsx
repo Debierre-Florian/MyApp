@@ -139,7 +139,7 @@ export default function FrigoScreen({ navigation }: Props) {
           <Text style={styles.emptySubtitle}>
             Prenez votre frigo en photo depuis l'accueil — les ingrédients apparaîtront ici.
           </Text>
-          <TouchableOpacity style={styles.emptyBtn} onPress={() => navigation.navigate('Home' as never)}>
+          <TouchableOpacity accessibilityRole="button" style={styles.emptyBtn} onPress={() => navigation.navigate('Home' as never)}>
             <Text style={styles.emptyBtnTxt}>← RETOUR</Text>
           </TouchableOpacity>
         </View>

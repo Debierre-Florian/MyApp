@@ -76,18 +76,18 @@ export default function TicketScreen({ navigation }: Props) {
         <StatusBar style="light" />
         <CameraView ref={cameraRef} style={StyleSheet.absoluteFill} facing="back" />
         <SafeAreaView style={styles.cameraTopBar}>
-          <TouchableOpacity onPress={closeCamera} style={styles.cameraCloseBtn}>
+          <TouchableOpacity accessibilityRole="button" onPress={closeCamera} style={styles.cameraCloseBtn}>
             <Text style={styles.cameraCloseTxt}>✕</Text>
           </TouchableOpacity>
           <Text style={styles.cameraHint}>Cadrez votre ticket</Text>
           <View style={{ width: 44 }} />
         </SafeAreaView>
         <SafeAreaView style={styles.shutterBar}>
-          <TouchableOpacity onPress={takePicture} style={styles.shutterBtn}>
+          <TouchableOpacity accessibilityRole="button" onPress={takePicture} style={styles.shutterBtn}>
             <View style={styles.shutterInner} />
           </TouchableOpacity>
         </SafeAreaView>
-        <TouchableOpacity onPress={handlePickFromGallery} style={styles.galleryFab}>
+        <TouchableOpacity accessibilityRole="button" onPress={handlePickFromGallery} style={styles.galleryFab}>
           <Text style={styles.galleryFabIcon}>🖼️</Text>
         </TouchableOpacity>
       </View>
@@ -103,10 +103,10 @@ export default function TicketScreen({ navigation }: Props) {
           <Text style={styles.captureTitle}>Photo prise.</Text>
           <Text style={styles.captureSubtitle}>Analyser ce ticket ?</Text>
           <View style={styles.captureActions}>
-            <TouchableOpacity onPress={retake} style={styles.captureSecondaryBtn}>
+            <TouchableOpacity accessibilityRole="button" onPress={retake} style={styles.captureSecondaryBtn}>
               <Text style={styles.captureSecondaryTxt}>Reprendre</Text>
             </TouchableOpacity>
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               onPress={() => handleScan(capturedPhoto.uri)}
               style={styles.capturePrimaryBtn}
             >
@@ -171,7 +171,7 @@ export default function TicketScreen({ navigation }: Props) {
                 returnKeyType="done"
                 onSubmitEditing={handleAddManual}
               />
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 style={[styles.manualAddBtn, !manualInput.trim() && { opacity: 0.4 }]}
                 onPress={handleAddManual}
                 disabled={!manualInput.trim()}
@@ -180,14 +180,14 @@ export default function TicketScreen({ navigation }: Props) {
               </TouchableOpacity>
             </View>
 
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               style={styles.primaryBtn}
               onPress={() => navigation.navigate('Main', { screen: 'Frigo' })}
               activeOpacity={0.85}
             >
               <Text style={styles.primaryBtnTxt}>VOIR MON FRIGO →</Text>
             </TouchableOpacity>
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               style={styles.secondaryBtn}
               onPress={() => navigation.navigate('Main', { screen: 'Home' })}
             >
@@ -206,14 +206,14 @@ export default function TicketScreen({ navigation }: Props) {
         <Text style={styles.loadingKicker}>ERREUR</Text>
         <Text style={styles.errorTxt}>{error.message}</Text>
         {error.code === 'code_requis' && (
-          <TouchableOpacity style={styles.primaryBtn} onPress={() => navigation.navigate('Preferences')}>
+          <TouchableOpacity accessibilityRole="button" style={styles.primaryBtn} onPress={() => navigation.navigate('Preferences')}>
             <Text style={styles.primaryBtnTxt}>SAISIR LE CODE D'ACCÈS</Text>
           </TouchableOpacity>
         )}
-        <TouchableOpacity style={styles.primaryBtn} onPress={() => setError(null)}>
+        <TouchableOpacity accessibilityRole="button" style={styles.primaryBtn} onPress={() => setError(null)}>
           <Text style={styles.primaryBtnTxt}>RÉESSAYER</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.secondaryBtn} onPress={() => navigation.navigate('Main', { screen: 'Home' })}>
+        <TouchableOpacity accessibilityRole="button" style={styles.secondaryBtn} onPress={() => navigation.navigate('Main', { screen: 'Home' })}>
           <Text style={styles.secondaryBtnTxt}>← RETOUR À L'ACCUEIL</Text>
         </TouchableOpacity>
       </SafeAreaView>
@@ -225,7 +225,7 @@ export default function TicketScreen({ navigation }: Props) {
     <SafeAreaView style={styles.safeArea}>
       <StatusBar style="dark" />
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
+        <TouchableOpacity accessibilityRole="button" onPress={() => navigation.goBack()} style={styles.backBtn}>
           <Text style={styles.backBtnTxt}>←</Text>
         </TouchableOpacity>
         <Text style={styles.kicker}>SCANNER UN TICKET</Text>
@@ -241,11 +241,11 @@ export default function TicketScreen({ navigation }: Props) {
           Prenez votre ticket en photo — FrigoAI détectera les produits et les ajoutera au frigo.
         </Text>
 
-        <TouchableOpacity style={styles.primaryBtn} onPress={openCamera} activeOpacity={0.85}>
+        <TouchableOpacity accessibilityRole="button" style={styles.primaryBtn} onPress={openCamera} activeOpacity={0.85}>
           <Text style={styles.primaryBtnTxt}>◉ OUVRIR LA CAMÉRA</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.secondaryBtn} onPress={handlePickFromGallery} activeOpacity={0.85}>
+        <TouchableOpacity accessibilityRole="button" style={styles.secondaryBtn} onPress={handlePickFromGallery} activeOpacity={0.85}>
           <Text style={styles.secondaryBtnTxt}>🖼 CHOISIR UNE PHOTO</Text>
         </TouchableOpacity>
       </View>

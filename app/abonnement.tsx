@@ -94,7 +94,7 @@ export default function AbonnementScreen({ navigation }: Props) {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
+        <TouchableOpacity accessibilityRole="button" onPress={() => navigation.goBack()} style={styles.backBtn}>
           <Text style={styles.backTxt}>← RETOUR</Text>
         </TouchableOpacity>
 
@@ -126,7 +126,7 @@ export default function AbonnementScreen({ navigation }: Props) {
                   </View>
                 ))}
               </View>
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 style={[styles.chooseBtn, isActive && styles.chooseBtnActive]}
                 onPress={() => setSelectedPlan(p)}
                 disabled={isActive}
@@ -172,13 +172,13 @@ export default function AbonnementScreen({ navigation }: Props) {
               </>
             )}
             <View style={styles.sheetActions}>
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 style={styles.cancelBtn}
                 onPress={() => setSelectedPlan(null)}
               >
                 <Text style={styles.cancelBtnTxt}>Annuler</Text>
               </TouchableOpacity>
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 style={styles.confirmBtn}
                 onPress={handleConfirm}
               >

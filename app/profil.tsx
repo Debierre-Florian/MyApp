@@ -58,7 +58,7 @@ export default function ProfilScreen({ navigation }: Props) {
       >
         <View style={styles.headerRow}>
           <Text style={styles.kicker}>MON PROFIL</Text>
-          <TouchableOpacity onPress={() => navigation.navigate('Preferences')} style={styles.editBtn}>
+          <TouchableOpacity accessibilityRole="button" onPress={() => navigation.navigate('Preferences')} style={styles.editBtn}>
             <Text style={styles.editBtnTxt}>MODIFIER</Text>
           </TouchableOpacity>
         </View>
@@ -74,7 +74,7 @@ export default function ProfilScreen({ navigation }: Props) {
             <Text style={styles.avatarTxt}>{initial}</Text>
           </View>
           {canDelete ? (
-            <TouchableOpacity style={styles.deleteBtn} onPress={handleDelete} activeOpacity={0.8}>
+            <TouchableOpacity accessibilityRole="button" style={styles.deleteBtn} onPress={handleDelete} activeOpacity={0.8}>
               <Text style={styles.deleteBtnTxt}>SUPPRIMER CE PROFIL</Text>
             </TouchableOpacity>
           ) : (
@@ -150,7 +150,7 @@ export default function ProfilScreen({ navigation }: Props) {
 
         {/* Abonnement */}
         <Text style={styles.sectionLabel}>ABONNEMENT</Text>
-        <TouchableOpacity
+        <TouchableOpacity accessibilityRole="button"
           style={styles.abonnementBtn}
           onPress={() => navigation.navigate('Abonnement')}
           activeOpacity={0.8}

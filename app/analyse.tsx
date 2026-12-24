@@ -77,7 +77,7 @@ function RecipeCard({
           </View>
         ))}
       </View>
-      <TouchableOpacity style={styles.recipeBtn} activeOpacity={0.85} onPress={onPress}>
+      <TouchableOpacity accessibilityRole="button" style={styles.recipeBtn} activeOpacity={0.85} onPress={onPress}>
         <Text style={styles.recipeBtnTxt}>VOIR LA RECETTE →</Text>
       </TouchableOpacity>
     </Animated.View>
@@ -165,17 +165,17 @@ export default function AnalyseScreen({ route, navigation }: Props) {
             <Text style={styles.errorMsg}>{erreur?.message}</Text>
           </View>
           {erreur?.code === 'code_requis' && (
-            <TouchableOpacity style={styles.retryBtn} onPress={() => navigation.navigate('Preferences')}>
+            <TouchableOpacity accessibilityRole="button" style={styles.retryBtn} onPress={() => navigation.navigate('Preferences')}>
               <Text style={styles.retryBtnTxt}>SAISIR LE CODE D'ACCÈS</Text>
             </TouchableOpacity>
           )}
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={styles.retryBtn}
             onPress={() => { setPhase('loading'); setEssai((n) => n + 1); }}
           >
             <Text style={styles.retryBtnTxt}>RÉESSAYER</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.retourBtn} onPress={handleRetake}>
+          <TouchableOpacity accessibilityRole="button" style={styles.retourBtn} onPress={handleRetake}>
             <Text style={styles.retourBtnTxt}>← RETOUR</Text>
           </TouchableOpacity>
         </View>
@@ -188,7 +188,7 @@ export default function AnalyseScreen({ route, navigation }: Props) {
       <StatusBar style="dark" />
 
       <View style={styles.header}>
-        <TouchableOpacity onPress={handleRetake} style={styles.backBtn}>
+        <TouchableOpacity accessibilityRole="button" onPress={handleRetake} style={styles.backBtn}>
           <Text style={styles.backBtnTxt}>←</Text>
         </TouchableOpacity>
         <Text style={styles.kicker}>RECETTES · {recipes.length} IDÉES</Text>
@@ -249,7 +249,7 @@ export default function AnalyseScreen({ route, navigation }: Props) {
           />
         ))}
 
-        <TouchableOpacity style={styles.retakeBtn} onPress={handleRetake} activeOpacity={0.85}>
+        <TouchableOpacity accessibilityRole="button" style={styles.retakeBtn} onPress={handleRetake} activeOpacity={0.85}>
           <Text style={styles.retakeBtnTxt}>◉ ANALYSER UN AUTRE FRIGO</Text>
         </TouchableOpacity>
       </ScrollView>
@@ -310,6 +310,7 @@ const styles = StyleSheet.create({
     fontFamily: FONTS.serif, fontSize: 14, color: COLORS.ink, lineHeight: 20,
   },
   retryBtn: {
+    marginBottom: 12,
     paddingVertical: 12, paddingHorizontal: 24,
     borderWidth: 1, borderColor: COLORS.ink, borderRadius: 4,
   },

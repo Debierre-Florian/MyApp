@@ -22,7 +22,7 @@ import PromosScreen from './promos';
 import OnboardingScreen from './onboarding';
 import AbonnementScreen from './abonnement';
 import { Recipe } from '../services/api';
-import { COLORS } from '../constants/theme';
+import { BARRE_ONGLETS, COLORS } from '../constants/theme';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -60,13 +60,7 @@ function MainTabs() {
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false,
-        tabBarStyle: {
-          backgroundColor: COLORS.cream,
-          borderTopWidth: 1,
-          borderTopColor: COLORS.rule,
-          elevation: 0,
-          shadowOpacity: 0,
-        },
+        tabBarStyle: BARRE_ONGLETS,
         tabBarActiveTintColor: COLORS.terracotta,
         tabBarInactiveTintColor: COLORS.muted,
         tabBarLabelStyle: {
