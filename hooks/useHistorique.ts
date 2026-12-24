@@ -1,98 +1,47 @@
-import { useState, useEffect, useCallback } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Recipe } from '../services/api';
-
-// ─── Types ────────────────────────────────────────────────────────────────────
+import { useMemo } from 'react';
+import { creerMagasin, lireListe, useMagasin } from '../services/stockage';
+import type { Recipe } from '../services/api';
 
 export interface HistoriqueEntry {
   recipe: Recipe;
   viewedAt: string; // ISO date string
-  rating?: number;  // 1 à 5 étoiles
+  rating?: number; // 1 à 5 étoiles
   comment?: string;
 }
 
-// ─── Constants ────────────────────────────────────────────────────────────────
+const MAX_ENTREES = 50;
 
-const STORAGE_KEY = '@historique_consulted';
+export const historiqueStore = creerMagasin<HistoriqueEntry[]>('@historique_consulted', [], lireListe);
 
-// ─── Hook ─────────────────────────────────────────────────────────────────────
+/** Ajoute une recette en tête, sans doublon, en gardant sa note éventuelle. */
+export function addToHistorique(recipe: Recipe): Promise<void> {
+  return historiqueStore.modifier((prev) => {
+    const ancienne = prev.find((e) => e.recipe.name === recipe.name);
+    const autres = prev.filter((e) => e !== ancienne);
+    return [{ ...ancienne, recipe, viewedAt: new Date().toISOString() }, ...autres].slice(0, MAX_ENTREES);
+  });
+}
+
+export function clearHistorique(): Promise<void> {
+  return historiqueStore.modifier(() => []);
+}
+
+export function rateRecipe(recipeName: string, rating: number, comment?: string): Promise<void> {
+  return historiqueStore.modifier((prev) =>
+    prev.map((e) => (e.recipe.name === recipeName ? { ...e, rating, comment } : e))
+  );
+}
+
+export function clearRatings(): Promise<void> {
+  return historiqueStore.modifier((prev) =>
+    prev.map(({ recipe, viewedAt }) => ({ recipe, viewedAt }))
+  );
+}
 
 export function useHistorique() {
-  const [historique, setHistorique] = useState<HistoriqueEntry[]>([]);
-
-  const load = useCallback(async () => {
-    try {
-      const raw = await AsyncStorage.getItem(STORAGE_KEY);
-      setHistorique(raw ? (JSON.parse(raw) as HistoriqueEntry[]) : []);
-    } catch {
-      // silently ignore storage errors
-    }
-  }, []);
-
-  useEffect(() => {
-    load();
-  }, [load]);
-
-  /**
-   * Ajoute une recette à l'historique (dédupliquée par nom, la plus récente en tête).
-   */
-  const addToHistorique = useCallback(async (recipe: Recipe) => {
-    try {
-      const raw = await AsyncStorage.getItem(STORAGE_KEY);
-      const existing: HistoriqueEntry[] = raw ? (JSON.parse(raw) as HistoriqueEntry[]) : [];
-      const previous = existing.find((e) => e.recipe.name === recipe.name);
-      const filtered = existing.filter((e) => e.recipe.name !== recipe.name);
-      const newEntry: HistoriqueEntry = {
-        recipe,
-        viewedAt: new Date().toISOString(),
-        ...(previous?.rating !== undefined && { rating: previous.rating }),
-        ...(previous?.comment !== undefined && { comment: previous.comment }),
-      };
-      const updated = [newEntry, ...filtered].slice(0, 50);
-      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-      setHistorique(updated);
-    } catch {
-      // silently ignore storage errors
-    }
-  }, []);
-
-  /**
-   * Vide tout l'historique.
-   */
-  const clearHistorique = useCallback(async () => {
-    try {
-      await AsyncStorage.removeItem(STORAGE_KEY);
-      setHistorique([]);
-    } catch {
-      // silently ignore storage errors
-    }
-  }, []);
-
-  const rateRecipe = useCallback(async (recipeName: string, rating: number, comment?: string) => {
-    try {
-      const raw = await AsyncStorage.getItem(STORAGE_KEY);
-      const existing: HistoriqueEntry[] = raw ? (JSON.parse(raw) as HistoriqueEntry[]) : [];
-      const updated = existing.map((e) =>
-        e.recipe.name === recipeName ? { ...e, rating, comment } : e
-      );
-      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-      setHistorique(updated);
-    } catch {
-      // silently ignore storage errors
-    }
-  }, []);
-
-  const clearRatings = useCallback(async () => {
-    try {
-      const raw = await AsyncStorage.getItem(STORAGE_KEY);
-      const existing: HistoriqueEntry[] = raw ? (JSON.parse(raw) as HistoriqueEntry[]) : [];
-      const updated = existing.map(({ rating: _r, comment: _c, ...rest }) => rest as HistoriqueEntry);
-      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-      setHistorique(updated);
-    } catch {
-      // silently ignore storage errors
-    }
-  }, []);
-
-  return { historique, load, addToHistorique, clearHistorique, rateRecipe, clearRatings };
+  const { valeur: historique, charge } = useMagasin(historiqueStore);
+  return useMemo(
+    () => ({ historique, loading: !charge, addToHistorique, clearHistorique, rateRecipe, clearRatings }),
+    [historique, charge]
+  );
 }

@@ -3,7 +3,6 @@ import {
   Text,
   StyleSheet,
   TouchableOpacity,
-  SafeAreaView,
   ScrollView,
   ActivityIndicator,
   Image,
@@ -11,27 +10,30 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { CameraView } from 'expo-camera';
 import { useState } from 'react';
-import * as ImagePicker from 'expo-image-picker';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useCamera } from '../hooks/useCamera';
 import { useFrigo } from '../hooks/useFrigo';
-import { scanTicket } from '../services/api';
+import { scanTicket, ApiError } from '../services/api';
+import { choisirPhoto } from '../services/photo';
+import BandeauDemo from '../components/BandeauDemo';
 import { RootStackParamList } from './navigator';
 import { COLORS, FONTS } from '../constants/theme';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Ticket'>;
 
 export default function TicketScreen({ navigation }: Props) {
-  const { cameraRef, permission, cameraState, capturedPhoto, openCamera, closeCamera, takePicture, retake } =
+  const { cameraRef, cameraState, capturedPhoto, openCamera, closeCamera, takePicture, retake } =
     useCamera();
   const { addIngredient, addIngredients } = useFrigo();
 
   const [scanning, setScanning] = useState(false);
   const [addedProducts, setAddedProducts] = useState<string[] | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<{ message: string; code: string } | null>(null);
+  const [demo, setDemo] = useState(false);
   const [manualInput, setManualInput] = useState('');
 
   const handleScan = async (uri: string) => {
@@ -39,24 +41,24 @@ export default function TicketScreen({ navigation }: Props) {
     setScanning(true);
     setError(null);
     try {
-      const products = await scanTicket(uri);
+      const { products, demo: estDemo } = await scanTicket(uri);
       await addIngredients(products);
+      setDemo(!!estDemo);
       setAddedProducts(products);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Erreur inconnue');
+      setError(
+        e instanceof ApiError
+          ? { message: e.message, code: e.code }
+          : { message: 'Une erreur inattendue est survenue.', code: 'inconnue' }
+      );
     } finally {
       setScanning(false);
     }
   };
 
   const handlePickFromGallery = async () => {
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      quality: 0.8,
-    });
-    if (!result.canceled && result.assets.length > 0) {
-      await handleScan(result.assets[0].uri);
-    }
+    const uri = await choisirPhoto();
+    if (uri) await handleScan(uri);
   };
 
   const handleAddManual = async () => {
@@ -119,7 +121,7 @@ export default function TicketScreen({ navigation }: Props) {
   if (scanning) {
     return (
       <SafeAreaView style={styles.centered}>
-        <StatusBar style="dark" backgroundColor={COLORS.cream} />
+        <StatusBar style="dark" />
         <Text style={styles.loadingKicker}>EN COURS</Text>
         <Text style={styles.loadingTitle}>
           <Text style={styles.italic}>Analyse</Text>{'\n'}du ticket…
@@ -132,7 +134,7 @@ export default function TicketScreen({ navigation }: Props) {
   if (addedProducts !== null) {
     return (
       <SafeAreaView style={styles.safeArea}>
-        <StatusBar style="dark" backgroundColor={COLORS.cream} />
+        <StatusBar style="dark" />
         <KeyboardAvoidingView
           style={{ flex: 1 }}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -143,6 +145,13 @@ export default function TicketScreen({ navigation }: Props) {
               Ajoutés au <Text style={styles.italic}>frigo</Text>.
             </Text>
             <View style={styles.rule} />
+
+            {demo && (
+              <BandeauDemo texte="Mode démo : l'IA n'est pas branchée. Ces produits sont des exemples, ils ne viennent pas de votre ticket." />
+            )}
+            {addedProducts.length === 0 && (
+              <Text style={styles.introText}>Aucun produit reconnu. Ajoutez-les à la main ci-dessous.</Text>
+            )}
 
             {addedProducts.map((product, i) => (
               <View key={`${product}-${i}`} style={styles.productRow}>
@@ -193,10 +202,15 @@ export default function TicketScreen({ navigation }: Props) {
   if (error) {
     return (
       <SafeAreaView style={styles.centered}>
-        <StatusBar style="dark" backgroundColor={COLORS.cream} />
+        <StatusBar style="dark" />
         <Text style={styles.loadingKicker}>ERREUR</Text>
-        <Text style={styles.errorTxt}>{error}</Text>
-        <TouchableOpacity style={styles.primaryBtn} onPress={openCamera}>
+        <Text style={styles.errorTxt}>{error.message}</Text>
+        {error.code === 'code_requis' && (
+          <TouchableOpacity style={styles.primaryBtn} onPress={() => navigation.navigate('Preferences')}>
+            <Text style={styles.primaryBtnTxt}>SAISIR LE CODE D'ACCÈS</Text>
+          </TouchableOpacity>
+        )}
+        <TouchableOpacity style={styles.primaryBtn} onPress={() => setError(null)}>
           <Text style={styles.primaryBtnTxt}>RÉESSAYER</Text>
         </TouchableOpacity>
         <TouchableOpacity style={styles.secondaryBtn} onPress={() => navigation.navigate('Main', { screen: 'Home' })}>
@@ -209,7 +223,7 @@ export default function TicketScreen({ navigation }: Props) {
   // Intro
   return (
     <SafeAreaView style={styles.safeArea}>
-      <StatusBar style="dark" backgroundColor={COLORS.cream} />
+      <StatusBar style="dark" />
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
           <Text style={styles.backBtnTxt}>←</Text>
@@ -227,15 +241,9 @@ export default function TicketScreen({ navigation }: Props) {
           Prenez votre ticket en photo — FrigoAI détectera les produits et les ajoutera au frigo.
         </Text>
 
-        {permission && !permission.granted && !permission.canAskAgain ? (
-          <Text style={styles.permissionText}>
-            Autorisez l'accès à la caméra dans les réglages.
-          </Text>
-        ) : (
-          <TouchableOpacity style={styles.primaryBtn} onPress={openCamera} activeOpacity={0.85}>
-            <Text style={styles.primaryBtnTxt}>◉ OUVRIR LA CAMÉRA</Text>
-          </TouchableOpacity>
-        )}
+        <TouchableOpacity style={styles.primaryBtn} onPress={openCamera} activeOpacity={0.85}>
+          <Text style={styles.primaryBtnTxt}>◉ OUVRIR LA CAMÉRA</Text>
+        </TouchableOpacity>
 
         <TouchableOpacity style={styles.secondaryBtn} onPress={handlePickFromGallery} activeOpacity={0.85}>
           <Text style={styles.secondaryBtnTxt}>🖼 CHOISIR UNE PHOTO</Text>

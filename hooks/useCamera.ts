@@ -1,20 +1,28 @@
-import { useRef, useState, useCallback, useEffect } from 'react';
+import { useRef, useState, useCallback } from 'react';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import type { CameraCapturedPicture } from 'expo-camera';
+import { informer } from '../services/dialogue';
 
 export type CameraState = 'idle' | 'active' | 'captured';
 
 export function useCamera() {
   const cameraRef = useRef<CameraView | null>(null);
+  const enCours = useRef(false);
   const [permission, requestPermission] = useCameraPermissions();
   const [cameraState, setCameraState] = useState<CameraState>('idle');
   const [capturedPhoto, setCapturedPhoto] = useState<CameraCapturedPicture | null>(null);
 
   const openCamera = useCallback(async () => {
-    if (!permission?.granted) {
-      const result = await requestPermission();
-      if (!result.granted) return;
+    const accordee =
+      permission?.granted || (await requestPermission().catch(() => null))?.granted;
+    if (!accordee) {
+      informer(
+        'Caméra indisponible',
+        "Autorisez l'accès à la caméra dans les réglages, ou choisissez une photo existante."
+      );
+      return;
     }
+    setCapturedPhoto(null);
     setCameraState('active');
   }, [permission, requestPermission]);
 
@@ -23,18 +31,19 @@ export function useCamera() {
     setCapturedPhoto(null);
   }, []);
 
-  useEffect(() => {
-    console.log('[useCamera] capturedPhoto changed:', capturedPhoto?.uri ?? null);
-  }, [capturedPhoto]);
-
   const takePicture = useCallback(async () => {
-    console.log('[useCamera] takePicture called, cameraRef.current:', !!cameraRef.current);
-    if (!cameraRef.current) return;
-    const photo = await cameraRef.current.takePictureAsync({ quality: 0.8 });
-    console.log('[useCamera] photo result:', photo?.uri ?? 'null');
-    if (photo) {
-      setCapturedPhoto(photo);
-      setCameraState('captured');
+    if (!cameraRef.current || enCours.current) return;
+    enCours.current = true;
+    try {
+      const photo = await cameraRef.current.takePictureAsync({ quality: 0.8 });
+      if (photo) {
+        setCapturedPhoto(photo);
+        setCameraState('captured');
+      }
+    } catch {
+      informer('Photo ratée', "La photo n'a pas pu être prise. Réessayez.");
+    } finally {
+      enCours.current = false;
     }
   }, []);
 
@@ -43,14 +52,5 @@ export function useCamera() {
     setCameraState('active');
   }, []);
 
-  return {
-    cameraRef,
-    permission,
-    cameraState,
-    capturedPhoto,
-    openCamera,
-    closeCamera,
-    takePicture,
-    retake,
-  };
+  return { cameraRef, cameraState, capturedPhoto, openCamera, closeCamera, takePicture, retake };
 }

@@ -1,4 +1,11 @@
-import { NavigationContainer, NavigatorScreenParams } from '@react-navigation/native';
+import {
+  NavigationContainer,
+  NavigatorScreenParams,
+  getStateFromPath,
+  type LinkingOptions,
+} from '@react-navigation/native';
+import { useState } from 'react';
+import { Platform } from 'react-native';
 import { navigationRef } from '../services/navigationRef';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -108,13 +115,64 @@ function MainTabs() {
   );
 }
 
+// ─── Adresses web ──────────────────────────────────────────────────────────────
+// Donne une adresse à chaque écran pour que le bouton « précédent » du navigateur marche.
+// Les photos et recettes ne passent jamais dans l'adresse : ces écrans, rouverts
+// directement, renvoient à l'accueil.
+
+const CHEMINS: Record<string, string> = {
+  Home: '',
+  Frigo: 'frigo',
+  Recettes: 'recettes',
+  Profil: 'profil',
+  Onboarding: 'bienvenue',
+  Analyse: 'analyse',
+  RecetteDetail: 'recette',
+  Ticket: 'ticket',
+  Preferences: 'preferences',
+  Promos: 'promotions',
+  Abonnement: 'formules',
+};
+
+function creerLinking(initialRoute: 'Onboarding' | 'Main'): LinkingOptions<RootStackParamList> {
+  return {
+    enabled: Platform.OS === 'web',
+    prefixes: [],
+    config: {
+      initialRouteName: 'Main',
+      screens: {
+        Main: { screens: { Home: '', Frigo: 'frigo', Recettes: 'recettes', Profil: 'profil' } },
+        Ticket: 'ticket',
+        Preferences: 'preferences',
+        Promos: 'promotions',
+        Abonnement: 'formules',
+      },
+    },
+    getStateFromPath: (path, options) =>
+      initialRoute === 'Onboarding'
+        ? { routes: [{ name: 'Onboarding' }] }
+        : (getStateFromPath(path, options) ?? { routes: [{ name: 'Main' }] }),
+    getPathFromState: (state) => {
+      let route = state.routes[state.index ?? state.routes.length - 1];
+      while (route.state) route = route.state.routes[route.state.index ?? 0] as typeof route;
+      const ecran = (route.params as { screen?: string } | undefined)?.screen ?? route.name;
+      return `/${CHEMINS[ecran] ?? ''}`;
+    },
+  };
+}
+
 // ─── Root stack ───────────────────────────────────────────────────────────────
 
 const RootStack = createNativeStackNavigator<RootStackParamList>();
 
 export default function Navigator({ initialRoute }: { initialRoute: 'Onboarding' | 'Main' }) {
+  const [linking] = useState(() => creerLinking(initialRoute));
   return (
-    <NavigationContainer ref={navigationRef as any}>
+    <NavigationContainer
+      ref={navigationRef}
+      linking={linking}
+      documentTitle={{ formatter: () => 'FrigoAI' }}
+    >
       <RootStack.Navigator
         initialRouteName={initialRoute}
         screenOptions={{ headerShown: false }}

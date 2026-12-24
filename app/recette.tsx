@@ -4,16 +4,17 @@ import {
   StyleSheet,
   ScrollView,
   TouchableOpacity,
-  SafeAreaView,
   TextInput,
-  Alert,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useState, useEffect } from 'react';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from './navigator';
 import { useFrigo } from '../hooks/useFrigo';
 import { useHistorique } from '../hooks/useHistorique';
+import { informer } from '../services/dialogue';
+import { normaliserNom } from '../services/fraicheur';
 import { COLORS, FONTS } from '../constants/theme';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'RecetteDetail'>;
@@ -23,7 +24,7 @@ export default function RecetteScreen({ route, navigation }: Props) {
   const { ingredients: frigoIngredients } = useFrigo();
   const { addToHistorique, rateRecipe, historique } = useHistorique();
 
-  useEffect(() => { addToHistorique(recipe); }, []);
+  useEffect(() => { addToHistorique(recipe); }, [addToHistorique, recipe]);
 
   const [selectedRating, setSelectedRating] = useState<number>(0);
   const [comment, setComment] = useState<string>('');
@@ -44,16 +45,16 @@ export default function RecetteScreen({ route, navigation }: Props) {
       setWasRatedBefore(true);
     }
     setRatingLoaded(true);
-  }, [historique]);
+  }, [historique, ratingLoaded, recipe.name]);
 
   const handleSaveRating = async () => {
     if (selectedRating === 0) return;
     await rateRecipe(recipe.name, selectedRating, comment.trim() || undefined);
     setRatingSaved(true);
-    Alert.alert('Avis enregistré', 'Merci ! Vos préférences influenceront les prochaines suggestions.');
+    informer('Avis enregistré', 'Merci ! Vos préférences influenceront les prochaines suggestions.');
   };
 
-  const frigoNames = new Set(frigoIngredients.map((i) => i.name.toLowerCase()));
+  const frigoNames = new Set(frigoIngredients.map((i) => normaliserNom(i.name)));
   const [checked, setChecked] = useState<Set<number>>(new Set());
 
   const toggleStep = (n: number) => {
@@ -65,13 +66,13 @@ export default function RecetteScreen({ route, navigation }: Props) {
     });
   };
 
-  const available = recipe.ingredients.filter((ing) => frigoNames.has(ing.toLowerCase()));
-  const missing = recipe.ingredients.filter((ing) => !frigoNames.has(ing.toLowerCase()));
+  const available = recipe.ingredients.filter((ing) => frigoNames.has(normaliserNom(ing)));
+  const missing = recipe.ingredients.filter((ing) => !frigoNames.has(normaliserNom(ing)));
   const progress = recipe.steps.length > 0 ? checked.size / recipe.steps.length : 0;
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <StatusBar style="dark" backgroundColor={COLORS.cream} />
+      <StatusBar style="dark" />
 
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
@@ -113,8 +114,8 @@ export default function RecetteScreen({ route, navigation }: Props) {
           {available.length > 0 && (
             <View>
               <Text style={styles.groupLabel}>DANS TON FRIGO</Text>
-              {available.map((ing) => (
-                <View key={ing} style={[styles.ingredientRow, styles.ingredientAvailable]}>
+              {available.map((ing, i) => (
+                <View key={`${ing}-${i}`} style={[styles.ingredientRow, styles.ingredientAvailable]}>
                   <Text style={styles.ingredientAvailDot}>—</Text>
                   <Text style={[styles.ingredientName, { color: COLORS.olive }]}>{ing}</Text>
                 </View>
@@ -124,8 +125,8 @@ export default function RecetteScreen({ route, navigation }: Props) {
           {missing.length > 0 && (
             <View style={{ marginTop: available.length > 0 ? 14 : 0 }}>
               <Text style={styles.groupLabel}>À ACHETER</Text>
-              {missing.map((ing) => (
-                <View key={ing} style={[styles.ingredientRow, styles.ingredientMissing]}>
+              {missing.map((ing, i) => (
+                <View key={`${ing}-${i}`} style={[styles.ingredientRow, styles.ingredientMissing]}>
                   <Text style={styles.ingredientMissDot}>+</Text>
                   <Text style={[styles.ingredientName, { color: COLORS.terracotta }]}>{ing}</Text>
                 </View>
@@ -179,6 +180,8 @@ export default function RecetteScreen({ route, navigation }: Props) {
                 onPress={() => { setSelectedRating(star); setRatingSaved(false);  }}
                 activeOpacity={0.7}
                 style={styles.starBtn}
+                accessibilityRole="button"
+                accessibilityLabel={`${star} étoile${star > 1 ? 's' : ''}`}
               >
                 <Text style={[styles.starIcon, selectedRating >= star && styles.starIconActive]}>
                   ★

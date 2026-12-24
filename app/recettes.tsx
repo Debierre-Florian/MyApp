@@ -4,20 +4,16 @@ import {
   StyleSheet,
   FlatList,
   TouchableOpacity,
-  SafeAreaView,
-  Alert,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
-import { useCallback } from 'react';
-import { useFocusEffect } from '@react-navigation/native';
 import { CompositeScreenProps } from '@react-navigation/native';
 import { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList, TabParamList } from './navigator';
 import { useHistorique, HistoriqueEntry } from '../hooks/useHistorique';
+import { confirmer } from '../services/dialogue';
 import { COLORS, FONTS } from '../constants/theme';
-
-export const RECIPES_HISTORY_KEY = '@recipes_history';
 
 type Props = CompositeScreenProps<
   BottomTabScreenProps<TabParamList, 'Recettes'>,
@@ -39,20 +35,10 @@ function formatViewedAt(iso: string): string {
 }
 
 export default function RecettesScreen({ navigation }: Props) {
-  const { historique, load, clearHistorique } = useHistorique();
+  const { historique, clearHistorique } = useHistorique();
 
-  useFocusEffect(useCallback(() => { load(); }, [load]));
-
-  const handleClear = () => {
-    Alert.alert(
-      "Vider l'historique",
-      'Supprimer toutes les recettes consultées ?',
-      [
-        { text: 'Annuler', style: 'cancel' },
-        { text: 'Vider', style: 'destructive', onPress: clearHistorique },
-      ]
-    );
-  };
+  const handleClear = () =>
+    confirmer("Vider l'historique", 'Supprimer toutes les recettes consultées, avec leurs notes ?', 'Vider', clearHistorique);
 
   const renderItem = ({ item }: { item: HistoriqueEntry }) => (
     <TouchableOpacity
@@ -84,8 +70,8 @@ export default function RecettesScreen({ navigation }: Props) {
   );
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <StatusBar style="dark" backgroundColor={COLORS.cream} />
+    <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+      <StatusBar style="dark" />
 
       <View style={styles.header}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>

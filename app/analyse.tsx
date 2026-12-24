@@ -5,20 +5,19 @@ import {
   Image,
   ScrollView,
   TouchableOpacity,
-  SafeAreaView,
   Animated,
   Easing,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from './navigator';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { analysePhoto, type Recipe } from '../services/api';
+import { analysePhoto, ApiError, type Recipe } from '../services/api';
+import BandeauDemo from '../components/BandeauDemo';
 import { useFrigo } from '../hooks/useFrigo';
 import { usePreferences } from '../hooks/usePreferences';
 import { useRatings } from '../hooks/useRatings';
-import { RECIPES_HISTORY_KEY } from './recettes';
 import { COLORS, FONTS } from '../constants/theme';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Analyse'>;
@@ -26,13 +25,15 @@ type Props = NativeStackScreenProps<RootStackParamList, 'Analyse'>;
 function LoadingDot({ delay }: { delay: number }) {
   const opacity = useRef(new Animated.Value(0.2)).current;
   useEffect(() => {
-    Animated.loop(
+    const boucle = Animated.loop(
       Animated.sequence([
         Animated.timing(opacity, { toValue: 1, duration: 500, delay, useNativeDriver: true }),
         Animated.timing(opacity, { toValue: 0.2, duration: 500, useNativeDriver: true }),
       ])
-    ).start();
-  }, []);
+    );
+    boucle.start();
+    return () => boucle.stop();
+  }, [delay, opacity]);
   return <Animated.View style={[styles.loadingDot, { opacity }]} />;
 }
 
@@ -70,8 +71,8 @@ function RecipeCard({
       </View>
       <Text style={styles.recipeDesc}>{recipe.description}</Text>
       <View style={styles.ingredientsRow}>
-        {recipe.ingredients.map((ing) => (
-          <View key={ing} style={styles.ingredientChip}>
+        {recipe.ingredients.map((ing, i) => (
+          <View key={`${ing}-${i}`} style={styles.ingredientChip}>
             <Text style={styles.ingredientTxt}>{ing}</Text>
           </View>
         ))}
@@ -89,56 +90,55 @@ export default function AnalyseScreen({ route, navigation }: Props) {
   const [phase, setPhase] = useState<Phase>('loading');
   const [recipes, setRecipes] = useState<Recipe[]>([]);
   const [detected, setDetected] = useState<string[]>([]);
-  const [errorMessage, setErrorMessage] = useState('');
+  const [erreur, setErreur] = useState<{ message: string; code: string } | null>(null);
+  const [demo, setDemo] = useState(false);
+  const [essai, setEssai] = useState(0);
   const { addIngredients } = useFrigo();
-  const { preferences } = usePreferences();
+  const { preferences, loading: prefsLoading } = usePreferences();
   const ratings = useRatings();
-  // applyRatings vaut true|false une fois AsyncStorage lu ; on attend avant de lancer l'analyse
-  const ratingsReady = ratings.applyRatings !== undefined;
+  // Attendre allergies, régime et notes : sans eux les recettes pourraient être inadaptées.
+  const pret = ratings.ready && !prefsLoading;
 
   useEffect(() => {
-    if (!ratingsReady) return;
+    if (!pret) return;
     let cancelled = false;
     async function run() {
       try {
-        console.log('[Analyse] lancement avec ratings — liked:', ratings.likedIngredients, '| disliked:', ratings.dislikedIngredients);
         const result = await analysePhoto({ photoUri, ingredientText, preferences, ratings });
         if (cancelled) return;
         setRecipes(result.recipes);
         setDetected(result.detectedIngredients);
+        setDemo(!!result.demo);
         setPhase('results');
-        if (result.detectedIngredients.length > 0) {
-          addIngredients(result.detectedIngredients);
-        }
-        if (result.recipes.length > 0) {
-          const raw = await AsyncStorage.getItem(RECIPES_HISTORY_KEY);
-          const existing: Recipe[] = raw ? JSON.parse(raw) : [];
-          const merged = [...result.recipes, ...existing].slice(0, 50);
-          await AsyncStorage.setItem(RECIPES_HISTORY_KEY, JSON.stringify(merged));
-        }
+        addIngredients(result.detectedIngredients);
       } catch (err) {
         if (cancelled) return;
-        setErrorMessage(err instanceof Error ? err.message : 'Une erreur inattendue est survenue.');
+        setErreur(
+          err instanceof ApiError
+            ? { message: err.message, code: err.code }
+            : { message: 'Une erreur inattendue est survenue.', code: 'inconnue' }
+        );
         setPhase('error');
       }
     }
     run();
     return () => { cancelled = true; };
-  }, [ratingsReady]);
+    // Une seule analyse par essai : changer une préférence ensuite ne doit pas en relancer une.
+  }, [pret, essai]);
 
   const handleRetake = () => navigation.goBack();
 
   if (phase === 'loading') {
     return (
       <SafeAreaView style={styles.safeArea}>
-        <StatusBar style="dark" backgroundColor={COLORS.cream} />
+        <StatusBar style="dark" />
         <View style={styles.loadingBox}>
           <Text style={styles.loadingKicker}>EN COURS D'ANALYSE</Text>
           <Text style={styles.loadingTitle}>
             <Text style={styles.loadingItalic}>Identification</Text>{'\n'}des ingrédients…
           </Text>
           <View style={styles.stepsList}>
-            {["Analyse de l'image", 'Identification des aliments', 'Génération des recettes'].map(
+            {[photoUri ? "Analyse de l'image" : 'Lecture de la liste', 'Identification des aliments', 'Génération des recettes'].map(
               (step, i) => (
                 <View key={step} style={styles.stepRow}>
                   <LoadingDot delay={i * 300} />
@@ -155,17 +155,28 @@ export default function AnalyseScreen({ route, navigation }: Props) {
   if (phase === 'error') {
     return (
       <SafeAreaView style={styles.safeArea}>
-        <StatusBar style="dark" backgroundColor={COLORS.cream} />
+        <StatusBar style="dark" />
         <View style={styles.errorContainer}>
           <Text style={styles.errorKicker}>ERREUR</Text>
           <Text style={styles.errorTitle}>
             Oups, <Text style={styles.loadingItalic}>quelque chose</Text>{'\n'}s'est mal passé.
           </Text>
           <View style={styles.errorBox}>
-            <Text style={styles.errorMsg}>{errorMessage}</Text>
+            <Text style={styles.errorMsg}>{erreur?.message}</Text>
           </View>
-          <TouchableOpacity style={styles.retryBtn} onPress={handleRetake}>
-            <Text style={styles.retryBtnTxt}>← RÉESSAYER</Text>
+          {erreur?.code === 'code_requis' && (
+            <TouchableOpacity style={styles.retryBtn} onPress={() => navigation.navigate('Preferences')}>
+              <Text style={styles.retryBtnTxt}>SAISIR LE CODE D'ACCÈS</Text>
+            </TouchableOpacity>
+          )}
+          <TouchableOpacity
+            style={styles.retryBtn}
+            onPress={() => { setPhase('loading'); setEssai((n) => n + 1); }}
+          >
+            <Text style={styles.retryBtnTxt}>RÉESSAYER</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.retourBtn} onPress={handleRetake}>
+            <Text style={styles.retourBtnTxt}>← RETOUR</Text>
           </TouchableOpacity>
         </View>
       </SafeAreaView>
@@ -174,7 +185,7 @@ export default function AnalyseScreen({ route, navigation }: Props) {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <StatusBar style="dark" backgroundColor={COLORS.cream} />
+      <StatusBar style="dark" />
 
       <View style={styles.header}>
         <TouchableOpacity onPress={handleRetake} style={styles.backBtn}>
@@ -194,6 +205,10 @@ export default function AnalyseScreen({ route, navigation }: Props) {
         </Text>
         <View style={styles.rule} />
 
+        {demo && (
+          <BandeauDemo texte="Mode démo : l'IA n'est pas branchée. Ces recettes sont des exemples et ne tiennent compte ni de vos ingrédients ni de vos allergies." />
+        )}
+
         {photoUri ? (
           <View style={styles.sourceCard}>
             <Image source={{ uri: photoUri }} style={styles.sourcePhoto} resizeMode="cover" />
@@ -212,8 +227,8 @@ export default function AnalyseScreen({ route, navigation }: Props) {
           <View style={styles.detectedBox}>
             <Text style={styles.detectedKicker}>◉ INGRÉDIENTS DÉTECTÉS</Text>
             <View style={styles.ingredientsRow}>
-              {detected.map((ing) => (
-                <View key={ing} style={[styles.ingredientChip, styles.ingredientChipDetected]}>
+              {detected.map((ing, i) => (
+                <View key={`${ing}-${i}`} style={[styles.ingredientChip, styles.ingredientChipDetected]}>
                   <Text style={styles.ingredientTxt}>{ing}</Text>
                 </View>
               ))}
@@ -221,7 +236,9 @@ export default function AnalyseScreen({ route, navigation }: Props) {
           </View>
         )}
 
-        <Text style={styles.sectionLabel}>{recipes.length} RECETTES TROUVÉES</Text>
+        <Text style={styles.sectionLabel}>
+          {recipes.length > 0 ? `${recipes.length} RECETTES TROUVÉES` : 'AUCUN ALIMENT RECONNU · ESSAYEZ UNE PHOTO PLUS NETTE'}
+        </Text>
 
         {recipes.map((recipe, i) => (
           <RecipeCard
@@ -241,6 +258,8 @@ export default function AnalyseScreen({ route, navigation }: Props) {
 }
 
 const styles = StyleSheet.create({
+  retourBtn: { padding: 16, alignItems: 'center' },
+  retourBtnTxt: { fontFamily: FONTS.mono, fontSize: 11, letterSpacing: 1.3, color: COLORS.inkSoft },
   safeArea: { flex: 1, backgroundColor: COLORS.cream },
 
   // Loading

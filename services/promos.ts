@@ -10,7 +10,9 @@ export interface Promo {
   validUntil: string; // ISO date string
 }
 
-// ─── Mock data ────────────────────────────────────────────────────────────────
+const dansJours = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString();
+
+// ─── Exemples fictifs ────────────────────────────────────────────────────────────────
 
 export async function getPromos(): Promise<Promo[]> {
   return [
@@ -21,7 +23,7 @@ export async function getPromos(): Promise<Promo[]> {
       prixNormal: 1.49,
       prixPromo: 0.89,
       reduction: 40,
-      validUntil: '2026-04-30T00:00:00.000Z',
+      validUntil: dansJours(3),
     },
     {
       id: 'promo_2',
@@ -30,7 +32,7 @@ export async function getPromos(): Promise<Promo[]> {
       prixNormal: 8.90,
       prixPromo: 5.99,
       reduction: 33,
-      validUntil: '2026-04-27T00:00:00.000Z',
+      validUntil: dansJours(6),
     },
     {
       id: 'promo_3',
@@ -39,7 +41,7 @@ export async function getPromos(): Promise<Promo[]> {
       prixNormal: 2.30,
       prixPromo: 1.49,
       reduction: 35,
-      validUntil: '2026-05-02T00:00:00.000Z',
+      validUntil: dansJours(9),
     },
     {
       id: 'promo_4',
@@ -48,7 +50,7 @@ export async function getPromos(): Promise<Promo[]> {
       prixNormal: 3.20,
       prixPromo: 1.99,
       reduction: 38,
-      validUntil: '2026-04-28T00:00:00.000Z',
+      validUntil: dansJours(4),
     },
     {
       id: 'promo_5',
@@ -57,7 +59,7 @@ export async function getPromos(): Promise<Promo[]> {
       prixNormal: 6.50,
       prixPromo: 4.29,
       reduction: 34,
-      validUntil: '2026-04-26T00:00:00.000Z',
+      validUntil: dansJours(7),
     },
     {
       id: 'promo_6',
@@ -66,7 +68,7 @@ export async function getPromos(): Promise<Promo[]> {
       prixNormal: 1.80,
       prixPromo: 0.99,
       reduction: 45,
-      validUntil: '2026-05-01T00:00:00.000Z',
+      validUntil: dansJours(10),
     },
     {
       id: 'promo_7',
@@ -75,7 +77,7 @@ export async function getPromos(): Promise<Promo[]> {
       prixNormal: 3.10,
       prixPromo: 1.99,
       reduction: 36,
-      validUntil: '2026-04-30T00:00:00.000Z',
+      validUntil: dansJours(5),
     },
     {
       id: 'promo_8',
@@ -84,7 +86,7 @@ export async function getPromos(): Promise<Promo[]> {
       prixNormal: 1.95,
       prixPromo: 1.29,
       reduction: 34,
-      validUntil: '2026-05-03T00:00:00.000Z',
+      validUntil: dansJours(8),
     },
     {
       id: 'promo_9',
@@ -93,7 +95,7 @@ export async function getPromos(): Promise<Promo[]> {
       prixNormal: 2.40,
       prixPromo: 1.49,
       reduction: 38,
-      validUntil: '2026-04-29T00:00:00.000Z',
+      validUntil: dansJours(3),
     },
     {
       id: 'promo_10',
@@ -102,7 +104,7 @@ export async function getPromos(): Promise<Promo[]> {
       prixNormal: 2.90,
       prixPromo: 1.79,
       reduction: 38,
-      validUntil: '2026-05-04T00:00:00.000Z',
+      validUntil: dansJours(6),
     },
   ];
 }

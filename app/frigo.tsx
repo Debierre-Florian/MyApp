@@ -2,48 +2,28 @@ import {
   View,
   Text,
   StyleSheet,
-  SafeAreaView,
   FlatList,
   TouchableOpacity,
   ActivityIndicator,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
-import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import { StatusBar } from 'expo-status-bar';
 import { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import { TabParamList } from './navigator';
+import { useScore } from '../hooks/useScore';
 import { useFrigo, type FrigoIngredient } from '../hooks/useFrigo';
+import { daysOld, daysUntilExpiry, getFreshness, type Freshness } from '../services/fraicheur';
+import ChoixDate from '../components/ChoixDate';
 import { COLORS, FONTS } from '../constants/theme';
 
 type Props = BottomTabScreenProps<TabParamList, 'Frigo'>;
-
-function getDaysOld(iso: string): number {
-  return Math.floor((Date.now() - new Date(iso).getTime()) / (1000 * 60 * 60 * 24));
-}
-
-function daysUntilExpiry(iso: string): number {
-  return Math.ceil((new Date(iso).getTime() - Date.now()) / (1000 * 60 * 60 * 24));
-}
-
-type Freshness = 'fresh' | 'warn' | 'danger';
-function getFreshness(item: FrigoIngredient): Freshness {
-  if (item.expiresAt) {
-    const d = daysUntilExpiry(item.expiresAt);
-    if (d <= 0) return 'danger';
-    if (d <= 3) return 'warn';
-    return 'fresh';
-  }
-  const d = getDaysOld(item.addedAt);
-  if (d >= 10) return 'danger';
-  if (d >= 5) return 'warn';
-  return 'fresh';
-}
 
 function formatExpiry(iso: string): string {
   const d = new Date(iso);
   const day = String(d.getDate()).padStart(2, '0');
   const month = String(d.getMonth() + 1).padStart(2, '0');
-  return `Expire le ${day}/${month}`;
+  return `${daysUntilExpiry(iso) < 0 ? 'Expiré depuis' : 'Expire'} le ${day}/${month}`;
 }
 
 const FRESHNESS: Record<Freshness, { bar: string; label: string }> = {
@@ -64,16 +44,11 @@ function IngredientCard({
   const [showPicker, setShowPicker] = useState(false);
   const f = getFreshness(item);
   const cfg = FRESHNESS[f];
-  const days = getDaysOld(item.addedAt);
+  const days = daysOld(item.addedAt);
   const ageLabel =
     days === 0 ? "AJOUTÉ AUJOURD'HUI" : days === 1 ? 'IL Y A 1 JOUR' : `IL Y A ${days} JOURS`;
 
   const expiryDate = item.expiresAt ? new Date(item.expiresAt) : new Date();
-
-  function handlePickerChange(_: DateTimePickerEvent, date?: Date) {
-    setShowPicker(false);
-    if (date) onUpdateExpiry(item.id, date);
-  }
 
   return (
     <View style={styles.card}>
@@ -87,6 +62,8 @@ function IngredientCard({
           </Text>
           <TouchableOpacity
             onPress={() => setShowPicker(true)}
+            accessibilityRole="button"
+            accessibilityLabel={`Modifier la date de ${item.name}`}
             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           >
             <Text style={styles.pencilTxt}>✏️</Text>
@@ -97,16 +74,17 @@ function IngredientCard({
       <TouchableOpacity
         style={styles.deleteBtn}
         onPress={() => onDelete(item.id)}
+        accessibilityRole="button"
+        accessibilityLabel={`Retirer ${item.name}`}
         hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
       >
         <Text style={styles.deleteTxt}>✕</Text>
       </TouchableOpacity>
       {showPicker && (
-        <DateTimePicker
+        <ChoixDate
           value={expiryDate}
-          mode="date"
-          display="default"
-          onChange={handlePickerChange}
+          onChange={(date) => onUpdateExpiry(item.id, date)}
+          onClose={() => setShowPicker(false)}
         />
       )}
     </View>
@@ -120,13 +98,11 @@ export default function FrigoScreen({ navigation }: Props) {
     (a, b) => new Date(b.addedAt).getTime() - new Date(a.addedAt).getTime()
   );
 
-  const freshCount = sorted.filter((i) => getFreshness(i) === 'fresh').length;
-  const warnCount = sorted.filter((i) => getFreshness(i) === 'warn').length;
-  const dangerCount = sorted.filter((i) => getFreshness(i) === 'danger').length;
+  const { green: freshCount, orange: warnCount, red: dangerCount } = useScore();
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <StatusBar style="dark" backgroundColor={COLORS.cream} />
+    <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+      <StatusBar style="dark" />
 
       <View style={styles.header}>
         <Text style={styles.kicker}>№ {ingredients.length < 10 ? `0${ingredients.length}` : ingredients.length} · DANS LE FRIGO</Text>

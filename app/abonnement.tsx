@@ -4,16 +4,17 @@ import {
   StyleSheet,
   ScrollView,
   TouchableOpacity,
-  SafeAreaView,
   Modal,
-  Alert,
   Platform,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from './navigator';
-import { COLORS, FONTS } from '../constants/theme';
+import { informer } from '../services/dialogue';
+import BandeauDemo from '../components/BandeauDemo';
+import { COLORS, FONTS, LARGEUR_MAX } from '../constants/theme';
 import { useAbonnement, PlanId, PLAN_RANK, PLAN_MAX_PROFILS } from '../hooks/useAbonnement';
 import { useProfils } from '../hooks/useProfils';
 
@@ -81,12 +82,12 @@ export default function AbonnementScreen({ navigation }: Props) {
     }
     await savePlan(selectedPlan.id);
     setSelectedPlan(null);
-    Alert.alert('Abonnement activé', 'Stripe sera intégré prochainement.');
+    informer('Formule changée', "Démonstration : rien n'a été facturé.");
   };
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <StatusBar style="dark" backgroundColor={COLORS.cream} />
+      <StatusBar style="dark" />
 
       <ScrollView
         style={styles.scroll}
@@ -99,6 +100,7 @@ export default function AbonnementScreen({ navigation }: Props) {
 
         <Text style={styles.header}>CHOISIR{'\n'}UN PLAN</Text>
         <View style={styles.rule} />
+        <BandeauDemo texte="Démonstration : aucun paiement n'est branché, rien ne sera facturé. Seul le nombre de profils change vraiment." />
 
         {PLANS.map((p) => {
           const isActive = p.id === currentPlan;
@@ -127,10 +129,11 @@ export default function AbonnementScreen({ navigation }: Props) {
               <TouchableOpacity
                 style={[styles.chooseBtn, isActive && styles.chooseBtnActive]}
                 onPress={() => setSelectedPlan(p)}
+                disabled={isActive}
                 activeOpacity={0.8}
               >
                 <Text style={[styles.chooseBtnTxt, isActive && styles.chooseBtnTxtActive]}>
-                  Choisir ce plan
+                  {isActive ? 'Plan actuel' : 'Choisir ce plan'}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -260,6 +263,7 @@ const styles = StyleSheet.create({
     flex: 1, justifyContent: 'flex-end', backgroundColor: COLORS.overlay,
   },
   sheet: {
+    width: '100%', maxWidth: LARGEUR_MAX, alignSelf: 'center',
     backgroundColor: COLORS.cream,
     borderTopLeftRadius: 20, borderTopRightRadius: 20,
     padding: 24, paddingBottom: Platform.OS === 'ios' ? 40 : 24,

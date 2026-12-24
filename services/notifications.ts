@@ -1,19 +1,18 @@
 import * as Notifications from 'expo-notifications';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { FrigoIngredient } from '../hooks/useFrigo';
-
-// ─── Constants ────────────────────────────────────────────────────────────────
+import { daysUntilExpiry, getUrgent, type Perissable } from './fraicheur';
 
 const NOTIFICATIONS_ENABLED_KEY = '@frigo_notifications_enabled';
-const DAILY_NOTIFICATION_ID = 'frigo-daily-expiring';
-const PROMOS_NOTIFICATION_ID = 'frigo-daily-promos';
-const PROMOS_LAST_SENT_KEY = '@frigo_promos_last_notif';
+const PREFIXE_ID = 'frigo-rappel-';
+const ANCIENS_IDS = ['frigo-daily-expiring', 'frigo-daily-promos'];
+const HEURE = 18;
+const JOURS_PREVUS = 7;
 
-// ─── Setup ────────────────────────────────────────────────────────────────────
+/** Les rappels programmés n'existent pas dans un navigateur (voir notifications.web.ts). */
+export const NOTIFICATIONS_DISPONIBLES = true;
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
-    shouldShowAlert: true,
     shouldPlaySound: false,
     shouldSetBadge: false,
     shouldShowBanner: true,
@@ -21,109 +20,71 @@ Notifications.setNotificationHandler({
   }),
 });
 
-// ─── Permissions ──────────────────────────────────────────────────────────────
-
-export async function requestNotificationPermission(): Promise<boolean> {
-  const { status: existing } = await Notifications.getPermissionsAsync();
-  if (existing === 'granted') return true;
-
-  const { status } = await Notifications.requestPermissionsAsync();
-  return status === 'granted';
+async function requestPermission(): Promise<boolean> {
+  const { status } = await Notifications.getPermissionsAsync();
+  if (status === 'granted') return true;
+  return (await Notifications.requestPermissionsAsync()).status === 'granted';
 }
 
-// ─── Enabled flag (AsyncStorage) ─────────────────────────────────────────────
-
 export async function getNotificationsEnabled(): Promise<boolean> {
-  try {
-    const raw = await AsyncStorage.getItem(NOTIFICATIONS_ENABLED_KEY);
-    // Default to true on first launch
-    return raw === null ? true : raw === 'true';
-  } catch {
-    return true;
-  }
+  return (await AsyncStorage.getItem(NOTIFICATIONS_ENABLED_KEY).catch(() => null)) !== 'false';
 }
 
 export async function setNotificationsEnabled(enabled: boolean): Promise<void> {
-  try {
-    await AsyncStorage.setItem(NOTIFICATIONS_ENABLED_KEY, String(enabled));
-  } catch {
-    // silently ignore
-  }
+  await AsyncStorage.setItem(NOTIFICATIONS_ENABLED_KEY, String(enabled));
 }
 
-// ─── Schedule / cancel ────────────────────────────────────────────────────────
-
-export async function scheduleDailyNotification(expiringIngredients: FrigoIngredient[]): Promise<void> {
-  // Cancel any existing daily notification first
-  await Notifications.cancelScheduledNotificationAsync(DAILY_NOTIFICATION_ID).catch(() => {});
-
-  if (expiringIngredients.length === 0) return;
-
-  const names = expiringIngredients.map((i) => i.name).join(', ');
-  const body =
-    expiringIngredients.length === 1
-      ? `${names} est dans ton frigo depuis plus d'une semaine. Utilise-le vite !`
-      : `${names} sont dans ton frigo depuis plus d'une semaine. Utilise-les vite !`;
-
-  await Notifications.scheduleNotificationAsync({
-    identifier: DAILY_NOTIFICATION_ID,
-    content: {
-      title: 'FrigoAI 🥦',
-      body,
-    },
-    trigger: {
-      type: Notifications.SchedulableTriggerInputTypes.DAILY,
-      hour: 18,
-      minute: 0,
-    },
-  });
+export interface Rappel {
+  date: Date;
+  body: string;
 }
 
-export async function cancelDailyNotification(): Promise<void> {
-  await Notifications.cancelScheduledNotificationAsync(DAILY_NOTIFICATION_ID).catch(() => {});
-}
-
-// ─── Promos notification (once per day) ───────────────────────────────────────
-
-export async function schedulePromosNotification(): Promise<void> {
-  try {
-    const lastSent = await AsyncStorage.getItem(PROMOS_LAST_SENT_KEY);
-    const today = new Date().toDateString();
-    if (lastSent === today) return;
-
-    await Notifications.cancelScheduledNotificationAsync(PROMOS_NOTIFICATION_ID).catch(() => {});
-
-    await Notifications.scheduleNotificationAsync({
-      identifier: PROMOS_NOTIFICATION_ID,
-      content: {
-        title: 'FrigoAI 🏷️',
-        body: 'De nouvelles promos correspondent à votre frigo !',
-      },
-      trigger: {
-        type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
-        seconds: 5,
-        repeats: false,
-      },
+/** Un rappel par jour sur la semaine, avec le bon contenu même si l'app n'est pas rouverte. */
+export function preparerRappels(ingredients: Perissable[], now = new Date()): Rappel[] {
+  const rappels: Rappel[] = [];
+  for (let j = 0; j < JOURS_PREVUS; j++) {
+    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + j, HEURE);
+    if (date <= now) continue;
+    // Un produit expiré depuis plus de 2 jours n'est plus rappelé.
+    const urgents = getUrgent(ingredients, date).filter(
+      (i) => !i.expiresAt || daysUntilExpiry(i.expiresAt, date) >= -2
+    );
+    if (!urgents.length) continue;
+    const noms = urgents.slice(0, 3).map((i) => i.name).join(', ');
+    const reste = urgents.length - 3;
+    rappels.push({
+      date,
+      body: `À utiliser vite : ${noms}${reste > 0 ? ` et ${reste} autre${reste > 1 ? 's' : ''}` : ''}.`,
     });
-
-    await AsyncStorage.setItem(PROMOS_LAST_SENT_KEY, today);
-  } catch {
-    // silently ignore
   }
+  return rappels;
 }
 
-// ─── Main init call (called from HomeScreen) ──────────────────────────────────
+export async function cancelReminders(): Promise<void> {
+  const ids = Array.from({ length: JOURS_PREVUS }, (_, j) => PREFIXE_ID + j).concat(ANCIENS_IDS);
+  await Promise.all(ids.map((id) => Notifications.cancelScheduledNotificationAsync(id).catch(() => {})));
+}
 
-export async function initNotifications(expiringIngredients: FrigoIngredient[]): Promise<void> {
-  const enabled = await getNotificationsEnabled();
-  if (!enabled) {
-    await cancelDailyNotification();
-    return;
-  }
+let file: Promise<void> = Promise.resolve();
 
-  const granted = await requestNotificationPermission();
-  if (!granted) return;
-
-  await scheduleDailyNotification(expiringIngredients);
-  await schedulePromosNotification();
+/** Remplace les rappels programmés par ceux qui correspondent au frigo actuel. */
+export function syncReminders(ingredients: Perissable[]): Promise<void> {
+  file = file
+    .then(async () => {
+      await cancelReminders();
+      const rappels = preparerRappels(ingredients);
+      // La permission n'est demandée que lorsqu'il y a vraiment quelque chose à rappeler.
+      if (!rappels.length || !(await getNotificationsEnabled()) || !(await requestPermission())) return;
+      await Promise.all(
+        rappels.map(({ date, body }, i) =>
+          Notifications.scheduleNotificationAsync({
+            identifier: PREFIXE_ID + i,
+            content: { title: 'FrigoAI 🥦', body },
+            trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date },
+          })
+        )
+      );
+    })
+    .catch((e) => console.warn('Rappels non programmés', e));
+  return file;
 }

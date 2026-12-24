@@ -4,7 +4,7 @@ import {
   Text,
   StyleSheet,
   FlatList,
-  Dimensions,
+  useWindowDimensions,
   TouchableOpacity,
   ListRenderItemInfo,
 } from 'react-native';
@@ -12,9 +12,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from './navigator';
-import { COLORS, FONTS } from '../constants/theme';
+import { COLORS, FONTS, LARGEUR_MAX } from '../constants/theme';
 
-const { width } = Dimensions.get('window');
 const ONBOARDING_KEY = 'hasSeenOnboarding';
 
 type Slide = {
@@ -57,6 +56,7 @@ type NavProp = NativeStackNavigationProp<RootStackParamList, 'Onboarding'>;
 export default function OnboardingScreen() {
   const navigation = useNavigation<NavProp>();
   const [activeIndex, setActiveIndex] = useState(0);
+  const width = Math.min(useWindowDimensions().width, LARGEUR_MAX);
   const flatListRef = useRef<FlatList<Slide>>(null);
 
   const handleScroll = (event: { nativeEvent: { contentOffset: { x: number } } }) => {
@@ -70,7 +70,7 @@ export default function OnboardingScreen() {
   };
 
   const renderItem = ({ item, index }: ListRenderItemInfo<Slide>) => (
-    <View style={styles.slide}>
+    <View style={[styles.slide, { width }]}>
       <Text style={styles.kicker}>{item.kicker}</Text>
       <Text style={styles.title}>
         {item.title}{'\n'}
@@ -78,11 +78,16 @@ export default function OnboardingScreen() {
       </Text>
       <View style={styles.rule} />
       <Text style={styles.description}>{item.description}</Text>
-      {index === slides.length - 1 && (
-        <TouchableOpacity style={styles.button} onPress={handleStart}>
-          <Text style={styles.buttonText}>COMMENCER →</Text>
-        </TouchableOpacity>
-      )}
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() =>
+          index === slides.length - 1
+            ? handleStart()
+            : flatListRef.current?.scrollToOffset({ offset: (index + 1) * width, animated: true })
+        }
+      >
+        <Text style={styles.buttonText}>{index === slides.length - 1 ? 'COMMENCER →' : 'SUIVANT →'}</Text>
+      </TouchableOpacity>
     </View>
   );
 
@@ -111,7 +116,6 @@ export default function OnboardingScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.cream },
   slide: {
-    width,
     flex: 1,
     justifyContent: 'center',
     paddingHorizontal: 32,

@@ -53,9 +53,6 @@ export function usePreferences() {
     dislikedIngredients: activeProfil.dislikedIngredients,
   };
 
-  // No-op: state is managed by ProfilsContext
-  const reload = useCallback(async () => {}, []);
-
   const updatePreferences = useCallback(
     (patch: Partial<UserPreferences>) => {
       updateActiveProfil(patch);
@@ -122,7 +119,6 @@ export function usePreferences() {
   return {
     preferences,
     loading,
-    reload,
     updatePreferences,
     toggleAllergy,
     addFavorite,

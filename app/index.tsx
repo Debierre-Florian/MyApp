@@ -5,28 +5,27 @@ import {
   TouchableOpacity,
   TextInput,
   Modal,
-  SafeAreaView,
   KeyboardAvoidingView,
   Platform,
   Image,
-  Dimensions,
+  useWindowDimensions,
   ScrollView,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { CameraView } from 'expo-camera';
-import { useState, useEffect, useCallback } from 'react';
-import { useFocusEffect } from '@react-navigation/native';
-import * as ImagePicker from 'expo-image-picker';
+import { useState, useEffect } from 'react';
 import { useFrigo } from '../hooks/useFrigo';
-import { usePreferences } from '../hooks/usePreferences';
 import { useScore } from '../hooks/useScore';
-import { initNotifications } from '../services/notifications';
+import { syncReminders } from '../services/notifications';
+import { getUrgent, getFreshness, urgencyLabel } from '../services/fraicheur';
+import { choisirPhoto } from '../services/photo';
 import { CompositeScreenProps } from '@react-navigation/native';
 import { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useCamera } from '../hooks/useCamera';
 import { RootStackParamList, TabParamList } from './navigator';
-import { COLORS, FONTS } from '../constants/theme';
+import { COLORS, FONTS, LARGEUR_MAX } from '../constants/theme';
 import { useProfils, PROFILE_COLORS, COLOR_OPTIONS, type ProfileColor } from '../hooks/useProfils';
 import { useHistorique } from '../hooks/useHistorique';
 import { useAbonnement } from '../hooks/useAbonnement';
@@ -36,31 +35,21 @@ type Props = CompositeScreenProps<
   NativeStackScreenProps<RootStackParamList>
 >;
 
-const { width } = Dimensions.get('window');
-
 const DAYS = ['DIMANCHE', 'LUNDI', 'MARDI', 'MERCREDI', 'JEUDI', 'VENDREDI', 'SAMEDI'];
 
-function daysOld(iso: string): number {
-  return Math.floor((Date.now() - new Date(iso).getTime()) / (1000 * 60 * 60 * 24));
-}
-
 export default function HomeScreen({ navigation }: Props) {
-  const { cameraRef, permission, cameraState, capturedPhoto, openCamera, closeCamera, takePicture, retake } =
+  const { cameraRef, cameraState, capturedPhoto, openCamera, closeCamera, takePicture, retake } =
     useCamera();
-  const { ingredients, checkExpiringIngredients } = useFrigo();
+  const { ingredients, loading: frigoLoading } = useFrigo();
+  const largeur = Math.min(useWindowDimensions().width, LARGEUR_MAX) * 0.78;
   const { historique } = useHistorique();
-  const { preferences } = usePreferences();
   const score = useScore();
   const { profils, activeId, setActiveId, addProfil } = useProfils();
-  const { plan, reload: reloadPlan, maxProfils } = useAbonnement();
-
-  useFocusEffect(useCallback(() => {
-    reloadPlan();
-  }, [reloadPlan]));
+  const { plan, maxProfils } = useAbonnement();
 
   useEffect(() => {
-    initNotifications(checkExpiringIngredients());
-  }, [checkExpiringIngredients]);
+    if (!frigoLoading) syncReminders(ingredients);
+  }, [frigoLoading, ingredients]);
 
   useEffect(() => {
     if (cameraState === 'active' || cameraState === 'captured') {
@@ -86,13 +75,10 @@ export default function HomeScreen({ navigation }: Props) {
   };
 
   const handlePickFromGallery = async () => {
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      quality: 0.8,
-    });
-    if (!result.canceled && result.assets.length > 0) {
-      navigation.navigate('Analyse', { photoUri: result.assets[0].uri });
-    }
+    const photoUri = await choisirPhoto();
+    if (!photoUri) return;
+    closeCamera();
+    navigation.navigate('Analyse', { photoUri });
   };
 
   const handleManualSubmit = () => {
@@ -116,7 +102,7 @@ export default function HomeScreen({ navigation }: Props) {
           <View style={{ width: 44 }} />
         </SafeAreaView>
         <View style={styles.viewfinderWrapper}>
-          <View style={styles.viewfinder}>
+          <View style={{ width: largeur, height: largeur * 1.1 }}>
             <View style={[styles.corner, styles.cornerTL]} />
             <View style={[styles.corner, styles.cornerTR]} />
             <View style={[styles.corner, styles.cornerBL]} />
@@ -163,32 +149,15 @@ export default function HomeScreen({ navigation }: Props) {
     );
   }
 
-  if (permission && !permission.granted && !permission.canAskAgain) {
-    return (
-      <SafeAreaView style={styles.permissionScreen}>
-        <StatusBar style="dark" />
-        <Text style={styles.permissionIcon}>◉</Text>
-        <Text style={styles.permissionTitle}>Accès caméra refusé</Text>
-        <Text style={styles.permissionText}>
-          Autorisez l'accès à la caméra dans les réglages de votre appareil.
-        </Text>
-      </SafeAreaView>
-    );
-  }
-
   // ─── Home ─────────────────────────────────────────────────────────────────
   const now = new Date();
   const dayLabel = DAYS[now.getDay()];
-  const urgent = ingredients
-    .map((i) => ({ ...i, days: daysOld(i.addedAt) }))
-    .filter((i) => i.days >= 5)
-    .sort((a, b) => b.days - a.days)
-    .slice(0, 3);
-  const freshCount = ingredients.filter((i) => daysOld(i.addedAt) < 5).length;
+  const urgentTous = getUrgent(ingredients);
+  const urgent = urgentTous.slice(0, 3);
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <StatusBar style="dark" backgroundColor={COLORS.cream} />
+    <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+      <StatusBar style="dark" />
 
       <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
         {/* ── Top bar ──────────────────────────────────────────────────── */}
@@ -239,10 +208,10 @@ export default function HomeScreen({ navigation }: Props) {
         <View style={styles.mastheadRule} />
         <View style={styles.mastheadMeta}>
           <Text style={styles.mastheadMetaTxt}>
-            {ingredients.length} PRODUIT{ingredients.length !== 1 ? 'S' : ''} · FRAIS
+            {ingredients.length} PRODUIT{ingredients.length !== 1 ? 'S' : ''}
           </Text>
           <Text style={styles.mastheadMetaTxt}>
-            {urgent.length} À UTILISER
+            {urgentTous.length} À UTILISER
           </Text>
         </View>
 
@@ -289,7 +258,7 @@ export default function HomeScreen({ navigation }: Props) {
           </View>
           <View style={{ flex: 1 }}>
             <Text style={styles.primaryBtnTitle}>PRENDRE LA PHOTO</Text>
-            <Text style={styles.primaryBtnSub}>analyse · 2 secondes</Text>
+            <Text style={styles.primaryBtnSub}>analyse du frigo</Text>
           </View>
           <Text style={styles.primaryBtnArrow}>→</Text>
         </TouchableOpacity>
@@ -303,6 +272,14 @@ export default function HomeScreen({ navigation }: Props) {
           >
             <Text style={styles.secondaryBtnTxt}>SAISIR</Text>
             <Text style={styles.secondaryBtnSub}>à la main</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.secondaryBtn}
+            onPress={handlePickFromGallery}
+            activeOpacity={0.8}
+          >
+            <Text style={styles.secondaryBtnTxt}>PHOTO</Text>
+            <Text style={styles.secondaryBtnSub}>existante</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.secondaryBtn}
@@ -323,7 +300,7 @@ export default function HomeScreen({ navigation }: Props) {
           <Text style={styles.promosBtnIcon}>🏷️</Text>
           <View style={{ flex: 1 }}>
             <Text style={styles.promosBtnTxt}>PROMOTIONS</Text>
-            <Text style={styles.promosBtnSub}>bons plans du moment</Text>
+            <Text style={styles.promosBtnSub}>exemples de bons plans</Text>
           </View>
           <Text style={styles.promosArrow}>→</Text>
         </TouchableOpacity>
@@ -336,12 +313,12 @@ export default function HomeScreen({ navigation }: Props) {
               <Text style={styles.sectionLabel}>À UTILISER D'ABORD</Text>
             </View>
             <Text style={styles.sectionTitle}>
-              {urgent.length} ingrédient{urgent.length > 1 ? 's' : ''},{' '}
-              <Text style={styles.sectionTitleItalic}>cette semaine</Text>
+              {urgentTous.length} ingrédient{urgentTous.length > 1 ? 's' : ''}{' '}
+              <Text style={styles.sectionTitleItalic}>à cuisiner</Text>
             </Text>
             <View style={styles.chipsRow}>
               {urgent.map((i) => {
-                const isRed = i.days >= 8;
+                const isRed = getFreshness(i) === 'danger';
                 return (
                   <View
                     key={i.id}
@@ -352,7 +329,7 @@ export default function HomeScreen({ navigation }: Props) {
                   >
                     <Text style={styles.urgentChipName}>{i.name}</Text>
                     <Text style={[styles.urgentChipDays, isRed && styles.urgentChipDaysRed]}>
-                      {i.days}j
+                      {urgencyLabel(i)}
                     </Text>
                   </View>
                 );
@@ -403,7 +380,7 @@ export default function HomeScreen({ navigation }: Props) {
           activeOpacity={0.85}
         >
           <Text style={styles.premiumBannerTxt}>
-            Passez Premium pour débloquer les promos personnalisées →
+            Découvrir les formules (démonstration) →
           </Text>
         </TouchableOpacity>
       )}
@@ -1044,7 +1021,6 @@ const styles = StyleSheet.create({
   cameraCloseTxt: { color: COLORS.white, fontSize: 18, fontWeight: '600' },
   cameraHint: { color: COLORS.white, fontSize: 15, fontWeight: '600' },
   viewfinderWrapper: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  viewfinder: { width: width * 0.78, height: width * 0.78 * 1.1, position: 'relative' },
   corner: { position: 'absolute', width: CORNER_SIZE, height: CORNER_SIZE },
   cornerTL: {
     top: 0, left: 0,
@@ -1121,24 +1097,10 @@ const styles = StyleSheet.create({
   },
   capturePrimaryTxt: { color: COLORS.cream, fontWeight: '700', fontSize: 13, letterSpacing: 1 },
 
-  // Permission
-  permissionScreen: {
-    flex: 1, backgroundColor: COLORS.cream,
-    alignItems: 'center', justifyContent: 'center', padding: 32,
-  },
-  permissionIcon: { fontSize: 56, color: COLORS.terracotta, marginBottom: 16 },
-  permissionTitle: {
-    fontFamily: FONTS.serif,
-    fontSize: 24, color: COLORS.ink, marginBottom: 12, textAlign: 'center',
-  },
-  permissionText: {
-    fontFamily: FONTS.serif,
-    fontSize: 15, color: COLORS.inkSoft, textAlign: 'center', lineHeight: 22,
-  },
-
   // Modal
   modalOverlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: COLORS.overlay },
   modalSheet: {
+    width: '100%', maxWidth: LARGEUR_MAX, alignSelf: 'center',
     backgroundColor: COLORS.cream,
     borderTopLeftRadius: 20, borderTopRightRadius: 20,
     padding: 24, paddingBottom: Platform.OS === 'ios' ? 40 : 24,

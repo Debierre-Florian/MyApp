@@ -4,11 +4,11 @@ import {
   StyleSheet,
   ScrollView,
   TouchableOpacity,
-  SafeAreaView,
   TextInput,
   Platform,
   Switch,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useState, useEffect } from 'react';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -24,9 +24,11 @@ import { useFrigo } from '../hooks/useFrigo';
 import {
   getNotificationsEnabled,
   setNotificationsEnabled,
-  initNotifications,
-  cancelDailyNotification,
+  syncReminders,
+  NOTIFICATIONS_DISPONIBLES,
 } from '../services/notifications';
+import { codeAccesStore } from '../services/api';
+import { useMagasin } from '../services/stockage';
 import { COLORS, FONTS } from '../constants/theme';
 import { useProfils, PROFILE_COLORS } from '../hooks/useProfils';
 import { useRatings } from '../hooks/useRatings';
@@ -126,7 +128,8 @@ export default function PreferencesScreen({ navigation }: Props) {
     addFavorite, removeFavorite, addDisliked, removeDisliked,
   } = usePreferences();
   const { activeProfil } = useProfils();
-  const { checkExpiringIngredients } = useFrigo();
+  const { ingredients } = useFrigo();
+  const { valeur: codeAcces } = useMagasin(codeAccesStore);
   const { likedIngredientsRaw, dislikedIngredientsRaw, applyRatings, setApplyRatings } = useRatings();
   const { clearRatings } = useHistorique();
   const hasLearnedPrefs = likedIngredientsRaw.length > 0 || dislikedIngredientsRaw.length > 0;
@@ -137,11 +140,7 @@ export default function PreferencesScreen({ navigation }: Props) {
   const handleToggleNotif = async (value: boolean) => {
     setNotifState(value);
     await setNotificationsEnabled(value);
-    if (value) {
-      await initNotifications(checkExpiringIngredients());
-    } else {
-      await cancelDailyNotification();
-    }
+    await syncReminders(ingredients);
   };
 
   if (loading) return null;
@@ -150,7 +149,7 @@ export default function PreferencesScreen({ navigation }: Props) {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <StatusBar style="dark" backgroundColor={COLORS.cream} />
+      <StatusBar style="dark" />
 
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
@@ -228,7 +227,7 @@ export default function PreferencesScreen({ navigation }: Props) {
 
         {/* Favoris */}
         <Text style={styles.sectionLabel}>INGRÉDIENTS FAVORIS</Text>
-        <Text style={styles.sectionHint}>Claude les privilégiera</Text>
+        <Text style={styles.sectionHint}>L'IA les privilégiera</Text>
         <View style={styles.section}>
           <IngredientInput
             items={preferences.favoriteIngredients}
@@ -241,7 +240,7 @@ export default function PreferencesScreen({ navigation }: Props) {
 
         {/* Détestés */}
         <Text style={styles.sectionLabel}>INGRÉDIENTS DÉTESTÉS</Text>
-        <Text style={styles.sectionHint}>Claude les évitera</Text>
+        <Text style={styles.sectionHint}>L'IA les évitera</Text>
         <View style={styles.section}>
           <IngredientInput
             items={preferences.dislikedIngredients}
@@ -315,22 +314,42 @@ export default function PreferencesScreen({ navigation }: Props) {
         </View>
 
         {/* Notifications */}
-        <Text style={styles.sectionLabel}>NOTIFICATIONS</Text>
-        <View style={styles.section}>
-          <View style={styles.notifRow}>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.notifLabel}>Rappels d'ingrédients</Text>
-              <Text style={styles.notifHint}>
-                Alerte quotidienne à 18h pour les ingrédients ajoutés depuis plus de 7 jours.
-              </Text>
+        {NOTIFICATIONS_DISPONIBLES && (
+          <>
+            <Text style={styles.sectionLabel}>NOTIFICATIONS</Text>
+            <View style={styles.section}>
+              <View style={styles.notifRow}>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.notifLabel}>Rappels d'ingrédients</Text>
+                  <Text style={styles.notifHint}>
+                    Alerte à 18h quand des produits arrivent à leur date limite.
+                  </Text>
+                </View>
+                <Switch
+                  value={notificationsEnabled}
+                  onValueChange={handleToggleNotif}
+                  trackColor={{ false: COLORS.rule, true: COLORS.olive }}
+                  thumbColor={COLORS.cream}
+                />
+              </View>
             </View>
-            <Switch
-              value={notificationsEnabled}
-              onValueChange={handleToggleNotif}
-              trackColor={{ false: COLORS.rule, true: COLORS.olive }}
-              thumbColor={COLORS.cream}
-            />
-          </View>
+          </>
+        )}
+
+        {/* Code d'accès */}
+        <Text style={styles.sectionLabel}>CODE D'ACCÈS À L'IA</Text>
+        <Text style={styles.sectionHint}>Celui choisi lors de l'installation du serveur</Text>
+        <View style={styles.section}>
+          <TextInput
+            style={styles.nameInput}
+            placeholder="Votre code"
+            placeholderTextColor={COLORS.muted}
+            value={codeAcces}
+            onChangeText={(v) => codeAccesStore.modifier(() => v.trim())}
+            autoCapitalize="none"
+            autoCorrect={false}
+            secureTextEntry
+          />
         </View>
       </ScrollView>
     </SafeAreaView>

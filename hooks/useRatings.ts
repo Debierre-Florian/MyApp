@@ -1,64 +1,43 @@
-import { useMemo, useState, useEffect, useCallback } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useHistorique, HistoriqueEntry } from './useHistorique';
-import { Recipe } from '../services/api';
+import { useMemo } from 'react';
+import { creerMagasin, useMagasin } from '../services/stockage';
+import { useHistorique, type HistoriqueEntry } from './useHistorique';
 
-const RATINGS_APPLY_KEY = '@ratings_apply_to_suggestions';
+const applyStore = creerMagasin<boolean>('@ratings_apply_to_suggestions', true, (raw) => raw === 'true', String);
 
-export interface RatingsContext {
-  likedRecipes: Recipe[];
-  dislikedRecipes: Recipe[];
-  likedIngredients: string[];
-  dislikedIngredients: string[];
-  // ingrédients bruts indépendamment du toggle (pour l'affichage)
-  likedIngredientsRaw: string[];
-  dislikedIngredientsRaw: string[];
-  applyRatings: boolean;
-  setApplyRatings: (value: boolean) => void;
+const setApplyRatings = (value: boolean) => applyStore.modifier(() => value);
+
+/** Déduit les goûts des notes. Un ingrédient à la fois aimé et évité n'apprend rien : on l'ignore. */
+export function deduireGouts(historique: HistoriqueEntry[]) {
+  const ingredients = (garder: (note: number) => boolean) =>
+    new Set(
+      historique
+        .filter((e) => e.rating !== undefined && garder(e.rating))
+        .flatMap((e) => e.recipe.ingredients)
+    );
+  const aimes = ingredients((n) => n >= 4);
+  const evites = ingredients((n) => n <= 2);
+  return {
+    liked: [...aimes].filter((i) => !evites.has(i)),
+    disliked: [...evites].filter((i) => !aimes.has(i)),
+  };
 }
 
-export function useRatings(): RatingsContext {
-  const { historique } = useHistorique();
-  // null = pas encore lu depuis AsyncStorage
-  const [applyRatings, setApplyRatingsState] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    AsyncStorage.getItem(RATINGS_APPLY_KEY).then((raw) => {
-      // absence de valeur sauvegardée = activé par défaut
-      setApplyRatingsState(raw === null ? true : raw === 'true');
-      console.log('[useRatings] toggle lu depuis AsyncStorage :', raw === null ? 'true (défaut)' : raw);
-    });
-  }, []);
-
-  const setApplyRatings = useCallback(async (value: boolean) => {
-    setApplyRatingsState(value);
-    await AsyncStorage.setItem(RATINGS_APPLY_KEY, String(value));
-    console.log('[useRatings] toggle mis à jour :', value);
-  }, []);
+export function useRatings() {
+  const { historique, loading } = useHistorique();
+  const { valeur: applyRatings, charge } = useMagasin(applyStore);
 
   return useMemo(() => {
-    const liked = historique.filter((e: HistoriqueEntry) => e.rating !== undefined && e.rating >= 4);
-    const disliked = historique.filter((e: HistoriqueEntry) => e.rating !== undefined && e.rating <= 2);
-
-    const likedIngredientsRaw = Array.from(new Set(liked.flatMap((e) => e.recipe.ingredients)));
-    const dislikedIngredientsRaw = Array.from(new Set(disliked.flatMap((e) => e.recipe.ingredients)));
-
-    // applyRatings null = AsyncStorage pas encore lu, on bloque en retournant []
-    const apply = applyRatings === true;
-
-    console.log('[useRatings] calcul favoris — applyRatings:', applyRatings, '→ apply:', apply,
-      '| liked:', apply ? likedIngredientsRaw : [], '| disliked:', apply ? dislikedIngredientsRaw : []);
-
+    const { liked, disliked } = deduireGouts(historique);
     return {
-      likedRecipes: apply ? liked.map((e) => e.recipe) : [],
-      dislikedRecipes: apply ? disliked.map((e) => e.recipe) : [],
-      likedIngredients: apply ? likedIngredientsRaw : [],
-      dislikedIngredients: apply ? dislikedIngredientsRaw : [],
-      likedIngredientsRaw,
-      dislikedIngredientsRaw,
-      applyRatings: applyRatings ?? true,
+      /** false tant que les notes et le réglage n'ont pas été lus. */
+      ready: charge && !loading,
+      likedIngredients: applyRatings ? liked : [],
+      dislikedIngredients: applyRatings ? disliked : [],
+      // Indépendants du réglage, pour l'affichage
+      likedIngredientsRaw: liked,
+      dislikedIngredientsRaw: disliked,
+      applyRatings,
       setApplyRatings,
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [historique, applyRatings]);
+  }, [historique, loading, applyRatings, charge]);
 }

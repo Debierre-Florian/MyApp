@@ -4,12 +4,9 @@ import {
   StyleSheet,
   ScrollView,
   TouchableOpacity,
-  SafeAreaView,
-  Alert,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
-import { useCallback } from 'react';
-import { useFocusEffect } from '@react-navigation/native';
 import { CompositeScreenProps } from '@react-navigation/native';
 import { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -19,6 +16,7 @@ import { useFrigo } from '../hooks/useFrigo';
 import { useScore } from '../hooks/useScore';
 import { useProfils, PROFILE_COLORS } from '../hooks/useProfils';
 import { useAbonnement } from '../hooks/useAbonnement';
+import { confirmer } from '../services/dialogue';
 import { COLORS, FONTS } from '../constants/theme';
 
 type Props = CompositeScreenProps<
@@ -27,16 +25,11 @@ type Props = CompositeScreenProps<
 >;
 
 export default function ProfilScreen({ navigation }: Props) {
-  const { preferences, reload: reloadPrefs } = usePreferences();
-  const { ingredients, reload: reloadFrigo } = useFrigo();
+  const { preferences } = usePreferences();
+  const { ingredients } = useFrigo();
   const score = useScore();
   const { profils, activeProfil, activeId, deleteProfil } = useProfils();
   const { plan } = useAbonnement();
-
-  useFocusEffect(useCallback(() => {
-    reloadPrefs();
-    reloadFrigo();
-  }, [reloadPrefs, reloadFrigo]));
 
   const displayName = activeProfil.firstName.trim() || 'Utilisateur';
   const initial = activeProfil.firstName.trim()
@@ -46,24 +39,17 @@ export default function ProfilScreen({ navigation }: Props) {
   const avatarColor = PROFILE_COLORS[activeProfil.color];
   const canDelete = profils.length > 1;
 
-  const handleDelete = () => {
-    Alert.alert(
+  const handleDelete = () =>
+    confirmer(
       `Supprimer ${displayName} ?`,
       'Ce profil et toutes ses préférences seront effacés.',
-      [
-        { text: 'Annuler', style: 'cancel' },
-        {
-          text: 'Supprimer',
-          style: 'destructive',
-          onPress: () => deleteProfil(activeId),
-        },
-      ]
+      'Supprimer',
+      () => deleteProfil(activeId)
     );
-  };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <StatusBar style="dark" backgroundColor={COLORS.cream} />
+    <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+      <StatusBar style="dark" />
 
       <ScrollView
         style={styles.scroll}

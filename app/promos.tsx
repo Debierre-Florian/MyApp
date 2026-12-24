@@ -2,16 +2,17 @@ import {
   View,
   Text,
   StyleSheet,
-  SafeAreaView,
   ScrollView,
   TouchableOpacity,
   ActivityIndicator,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from './navigator';
 import { COLORS, FONTS } from '../constants/theme';
 import { usePromos } from '../hooks/usePromos';
+import BandeauDemo from '../components/BandeauDemo';
 import type { Promo } from '../services/promos';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Promos'>;
@@ -52,7 +53,7 @@ export default function PromosScreen({ navigation }: Props) {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <StatusBar style="dark" backgroundColor={COLORS.cream} />
+      <StatusBar style="dark" />
 
       {/* ── Header ────────────────────────────────────────────────── */}
       <View style={styles.header}>
@@ -73,6 +74,7 @@ export default function PromosScreen({ navigation }: Props) {
         </View>
       ) : (
         <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
+          <BandeauDemo texte="Exemples fictifs : aucune enseigne n'est encore connectée, ces prix ne sont pas réels." />
 
           {/* ── Pour vous ────────────────────────────────────────── */}
           {pertinentes.length > 0 && (
@@ -99,7 +101,7 @@ export default function PromosScreen({ navigation }: Props) {
           {autres.length === 0 && pertinentes.length > 0 ? (
             <Text style={styles.emptyTxt}>Toutes les promos sont déjà sélectionnées pour vous.</Text>
           ) : (
-            (autres.length > 0 ? autres : pertinentes).map((promo) => (
+            autres.map((promo) => (
               <PromoCard key={promo.id} promo={promo} />
             ))
           )}

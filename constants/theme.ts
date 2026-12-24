@@ -68,6 +68,9 @@ export const FONTS = {
   }) as string,
 };
 
+/** Sur grand écran (site web), l'app reste une colonne lisible. */
+export const LARGEUR_MAX = 560;
+
 // ─── Spacing & radius ─────────────────────────────────────────────────────────
 export const SPACING = {
   xs: 4,
