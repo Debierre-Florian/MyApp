@@ -1,0 +1,2112 @@
+[
+  {
+    "id": "omelette-champignons",
+    "nom": "Omelette aux champignons",
+    "type": "plat",
+    "preparation": 5,
+    "cuisson": 10,
+    "portions": 2,
+    "ingredients": [
+      "oeuf 5",
+      "champignon 200 g",
+      "beurre/huile 15 g",
+      "emmental 40 g ?",
+      "herbes 0.5 bouquet ?",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Émincez les champignons et faites-les dorer 5 minutes à feu vif avec la moitié du beurre.",
+      "Battez les œufs avec du sel et du poivre, ajoutez le fromage râpé.",
+      "Faites fondre le reste du beurre, versez les œufs et laissez prendre 3 minutes à feu moyen en ramenant les bords vers le centre.",
+      "Répartissez les champignons, pliez l'omelette et servez avec les herbes ciselées."
+    ]
+  },
+  {
+    "id": "frittata-legumes",
+    "nom": "Frittata aux légumes du frigo",
+    "type": "plat",
+    "preparation": 10,
+    "cuisson": 20,
+    "portions": 4,
+    "ingredients": [
+      "oeuf 7",
+      "courgette/poivron/brocoli 1",
+      "pomme-de-terre 250 g ?",
+      "oignon 1",
+      "feta/chevre/emmental 80 g",
+      "huile 2 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Coupez les légumes et les pommes de terre en petits dés de 1 cm.",
+      "Faites-les revenir 12 minutes à la poêle avec l'huile, à couvert, jusqu'à ce qu'ils soient tendres.",
+      "Battez les œufs, salez légèrement, poivrez et versez sur les légumes. Émiettez le fromage.",
+      "Laissez cuire 8 minutes à feu doux et à couvert. Le dessus doit être pris."
+    ]
+  },
+  {
+    "id": "shakshuka",
+    "nom": "Shakshuka",
+    "type": "plat",
+    "preparation": 10,
+    "cuisson": 20,
+    "portions": 2,
+    "ingredients": [
+      "oeuf 4",
+      "sauce-tomate/tomate 400 g",
+      "poivron 1",
+      "oignon 1",
+      "ail 2 gousse",
+      "cumin 1 cc",
+      "paprika 1 cc",
+      "huile 1 cs",
+      "pain 150 g ?",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Émincez l'oignon et le poivron. Faites-les fondre 8 minutes dans l'huile.",
+      "Ajoutez l'ail haché, le cumin et le paprika, remuez 1 minute.",
+      "Versez la tomate, salez et laissez mijoter 8 minutes.",
+      "Creusez quatre puits, cassez-y les œufs, couvrez et cuisez 5 minutes. Servez avec du pain."
+    ]
+  },
+  {
+    "id": "croque-monsieur",
+    "nom": "Croque-monsieur au four",
+    "type": "plat",
+    "preparation": 10,
+    "cuisson": 12,
+    "portions": 2,
+    "ingredients": [
+      "pain-de-mie 4 tranche",
+      "jambon 2 tranche",
+      "emmental 80 g",
+      "creme/fromage-frais 6 cl",
+      "moutarde 1 cs ?",
+      "beurre 10 g"
+    ],
+    "etapes": [
+      "Préchauffez le four à 200 °C.",
+      "Mélangez la crème, la moitié du fromage et la moutarde. Tartinez-en les quatre tranches.",
+      "Posez le jambon sur deux tranches, refermez, puis beurrez légèrement le dessus.",
+      "Parsemez du reste de fromage et enfournez 12 minutes, jusqu'à ce que ce soit bien doré."
+    ]
+  },
+  {
+    "id": "quiche-lorraine",
+    "nom": "Quiche lorraine",
+    "type": "plat",
+    "preparation": 10,
+    "cuisson": 35,
+    "portions": 4,
+    "ingredients": [
+      "pate-brisee 1",
+      "lardons 200 g",
+      "oeuf 3",
+      "creme 20 cl",
+      "lait 10 cl",
+      "emmental 60 g ?",
+      "poivre"
+    ],
+    "etapes": [
+      "Préchauffez le four à 180 °C et garnissez un moule avec la pâte. Piquez le fond.",
+      "Faites dorer les lardons 5 minutes à sec, puis égouttez-les.",
+      "Fouettez les œufs, la crème et le lait. Poivrez, sans saler : les lardons suffisent.",
+      "Répartissez les lardons et le fromage sur la pâte, versez l'appareil et enfournez 35 minutes."
+    ]
+  },
+  {
+    "id": "quiche-poireaux",
+    "nom": "Tarte aux poireaux",
+    "type": "plat",
+    "preparation": 15,
+    "cuisson": 40,
+    "portions": 4,
+    "ingredients": [
+      "pate-brisee 1",
+      "poireau 3",
+      "oeuf 3",
+      "creme/yaourt 20 cl",
+      "moutarde 1 cs",
+      "beurre/huile 20 g",
+      "emmental/chevre/comte 60 g",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Préchauffez le four à 180 °C. Lavez les poireaux et coupez-les en fines rondelles.",
+      "Faites-les fondre 12 minutes à feu doux avec le beurre et une pincée de sel.",
+      "Étalez la pâte dans un moule et tartinez le fond de moutarde.",
+      "Mélangez les œufs, la crème, les poireaux et le fromage. Versez et enfournez 30 minutes."
+    ]
+  },
+  {
+    "id": "pates-carbonara",
+    "nom": "Pâtes à la carbonara",
+    "type": "plat",
+    "preparation": 5,
+    "cuisson": 12,
+    "portions": 2,
+    "ingredients": [
+      "pates 200 g",
+      "lardons 120 g",
+      "oeuf 3",
+      "parmesan/comte 50 g",
+      "poivre",
+      "sel"
+    ],
+    "etapes": [
+      "Faites cuire les pâtes dans l'eau salée. Gardez une louche d'eau de cuisson.",
+      "Pendant ce temps, faites dorer les lardons à sec, puis retirez la poêle du feu.",
+      "Battez les œufs avec le fromage râpé et beaucoup de poivre.",
+      "Versez les pâtes égouttées dans la poêle hors du feu, ajoutez les œufs et un peu d'eau de cuisson. Remuez vite : la sauce doit napper, pas coaguler."
+    ]
+  },
+  {
+    "id": "pates-tomate-thon",
+    "nom": "Pâtes à la tomate et au thon",
+    "type": "plat",
+    "preparation": 5,
+    "cuisson": 15,
+    "portions": 2,
+    "ingredients": [
+      "pates 200 g",
+      "thon 140 g",
+      "sauce-tomate/tomate 300 g",
+      "oignon 1",
+      "ail 1 gousse",
+      "olive 40 g ?",
+      "huile 1 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Faites cuire les pâtes dans l'eau salée.",
+      "Faites revenir l'oignon émincé et l'ail 5 minutes dans l'huile.",
+      "Ajoutez la tomate et les olives, laissez mijoter 8 minutes.",
+      "Ajoutez le thon égoutté en gros morceaux, mélangez aux pâtes et servez."
+    ]
+  },
+  {
+    "id": "pates-courgettes-citron",
+    "nom": "Pâtes aux courgettes, citron et ricotta",
+    "type": "plat",
+    "preparation": 8,
+    "cuisson": 12,
+    "portions": 2,
+    "ingredients": [
+      "pates 200 g",
+      "courgette 2",
+      "ricotta/fromage-frais/feta 120 g",
+      "citron 0.5",
+      "ail 1 gousse",
+      "huile 2 cs",
+      "herbes 0.25 bouquet ?",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Faites cuire les pâtes dans l'eau salée. Gardez une louche d'eau de cuisson.",
+      "Râpez les courgettes et faites-les sauter 6 minutes dans l'huile avec l'ail haché.",
+      "Hors du feu, ajoutez la ricotta, le zeste et le jus du demi-citron, puis un peu d'eau de cuisson.",
+      "Mélangez aux pâtes, poivrez et ajoutez les herbes."
+    ]
+  },
+  {
+    "id": "pates-epinards-chevre",
+    "nom": "Pâtes crémeuses aux épinards",
+    "type": "plat",
+    "preparation": 5,
+    "cuisson": 12,
+    "portions": 2,
+    "ingredients": [
+      "pates 200 g",
+      "epinard 200 g",
+      "chevre/feta/fromage-frais 100 g",
+      "creme 5 cl ?",
+      "ail 1 gousse",
+      "noix 20 g ?",
+      "huile 1 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Faites cuire les pâtes dans l'eau salée. Gardez une louche d'eau de cuisson.",
+      "Faites tomber les épinards 3 minutes dans l'huile avec l'ail.",
+      "Ajoutez le fromage, la crème et un peu d'eau de cuisson, puis remuez jusqu'à obtenir une sauce.",
+      "Ajoutez les pâtes, poivrez et parsemez de noix concassées."
+    ]
+  },
+  {
+    "id": "bolognaise",
+    "nom": "Sauce bolognaise",
+    "type": "plat",
+    "preparation": 15,
+    "cuisson": 40,
+    "portions": 4,
+    "ingredients": [
+      "boeuf-hache 400 g",
+      "pates 400 g",
+      "sauce-tomate 500 g",
+      "oignon 1",
+      "carotte 1",
+      "celeri 60 g ?",
+      "ail 2 gousse",
+      "concentre-tomate 1 cs ?",
+      "herbes-provence 1 cc",
+      "huile 1 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Coupez l'oignon, la carotte et le céleri en tout petits dés. Faites-les suer 8 minutes dans l'huile.",
+      "Ajoutez la viande, émiettez-la et faites-la bien colorer, sans partie rosée.",
+      "Ajoutez l'ail, la tomate, le concentré et les herbes. Laissez mijoter 30 minutes à feu doux.",
+      "Rectifiez le sel et servez sur les pâtes cuites."
+    ]
+  },
+  {
+    "id": "bolognaise-lentilles",
+    "nom": "Bolognaise de lentilles",
+    "type": "plat",
+    "preparation": 10,
+    "cuisson": 30,
+    "portions": 4,
+    "ingredients": [
+      "lentille-corail/lentille 200 g",
+      "pates 350 g",
+      "sauce-tomate 500 g",
+      "oignon 1",
+      "carotte 2",
+      "ail 2 gousse",
+      "herbes-provence 1 cc",
+      "huile 2 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Coupez l'oignon et les carottes en petits dés, faites-les suer 8 minutes dans l'huile avec l'ail.",
+      "Ajoutez les lentilles rincées, la tomate, les herbes et 40 cl d'eau.",
+      "Laissez mijoter 20 minutes en remuant, jusqu'à ce que les lentilles soient fondantes. Comptez 10 minutes de plus et un peu d'eau pour des lentilles vertes.",
+      "Salez en fin de cuisson et servez sur les pâtes."
+    ]
+  },
+  {
+    "id": "gratin-pates-jambon",
+    "nom": "Gratin de coquillettes au jambon",
+    "type": "plat",
+    "preparation": 10,
+    "cuisson": 25,
+    "portions": 4,
+    "ingredients": [
+      "pates 350 g",
+      "jambon 4 tranche",
+      "creme 25 cl",
+      "lait 10 cl",
+      "emmental 120 g",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Préchauffez le four à 200 °C. Faites cuire les pâtes 2 minutes de moins que le temps indiqué.",
+      "Coupez le jambon en lanières.",
+      "Mélangez les pâtes, le jambon, la crème, le lait et la moitié du fromage. Salez peu, poivrez.",
+      "Versez dans un plat, couvrez du reste de fromage et enfournez 15 minutes."
+    ]
+  },
+  {
+    "id": "lasagnes",
+    "nom": "Lasagnes à la viande",
+    "type": "plat",
+    "preparation": 25,
+    "cuisson": 50,
+    "portions": 6,
+    "ingredients": [
+      "lasagne 250 g",
+      "boeuf-hache 500 g",
+      "sauce-tomate 700 g",
+      "oignon 1",
+      "ail 2 gousse",
+      "beurre 50 g",
+      "farine 50 g",
+      "lait 60 cl",
+      "emmental/mozzarella/parmesan 120 g",
+      "huile 1 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Faites revenir l'oignon et l'ail dans l'huile, ajoutez la viande et faites-la bien colorer. Ajoutez la tomate et mijotez 15 minutes.",
+      "Pour la béchamel, faites fondre le beurre, ajoutez la farine, remuez 1 minute, puis versez le lait peu à peu en fouettant jusqu'à épaississement.",
+      "Préchauffez le four à 180 °C. Alternez dans un plat béchamel, feuilles de lasagne et viande.",
+      "Terminez par la béchamel et le fromage. Enfournez 35 minutes et laissez reposer 10 minutes."
+    ]
+  },
+  {
+    "id": "riz-saute",
+    "nom": "Riz sauté aux légumes et à l'œuf",
+    "type": "plat",
+    "preparation": 10,
+    "cuisson": 12,
+    "portions": 2,
+    "ingredients": [
+      "riz 150 g",
+      "oeuf 2",
+      "carotte 1",
+      "petits-pois/legumes-surgeles/poivron 100 g",
+      "oignon 1",
+      "sauce-soja 2 cs",
+      "ail 1 gousse",
+      "huile 2 cs"
+    ],
+    "etapes": [
+      "Faites cuire le riz et refroidissez-le vite sous l'eau. Un reste de riz de la veille, gardé au frais, marche encore mieux.",
+      "Faites sauter l'oignon, la carotte en petits dés, l'ail et les petits pois 6 minutes à feu vif dans l'huile.",
+      "Poussez les légumes sur le côté, cassez les œufs et brouillez-les.",
+      "Ajoutez le riz et la sauce soja, faites sauter 4 minutes jusqu'à ce que tout soit bien chaud."
+    ]
+  },
+  {
+    "id": "risotto-champignons",
+    "nom": "Risotto aux champignons",
+    "type": "plat",
+    "preparation": 10,
+    "cuisson": 25,
+    "portions": 2,
+    "ingredients": [
+      "riz-rond 160 g",
+      "champignon 250 g",
+      "oignon/echalote 1",
+      "bouillon 1",
+      "parmesan/comte 50 g",
+      "beurre 20 g",
+      "huile 1 cs",
+      "poivre"
+    ],
+    "etapes": [
+      "Diluez le bouillon dans 80 cl d'eau et gardez-le chaud.",
+      "Faites dorer les champignons émincés 6 minutes dans l'huile. Réservez.",
+      "Dans la même casserole, faites fondre l'oignon avec la moitié du beurre, ajoutez le riz et remuez 2 minutes.",
+      "Versez le bouillon louche par louche pendant 18 minutes, en remuant. Hors du feu, ajoutez champignons, fromage et reste de beurre."
+    ]
+  },
+  {
+    "id": "risotto-courge",
+    "nom": "Risotto à la courge",
+    "type": "plat",
+    "preparation": 15,
+    "cuisson": 28,
+    "portions": 4,
+    "saison": "automne",
+    "ingredients": [
+      "riz-rond 300 g",
+      "courge 500 g",
+      "oignon 1",
+      "bouillon 1",
+      "parmesan/comte 60 g",
+      "beurre 25 g",
+      "huile 1 cs",
+      "poivre"
+    ],
+    "etapes": [
+      "Coupez la courge en dés de 1 cm. Diluez le bouillon dans 1,2 litre d'eau chaude.",
+      "Faites revenir l'oignon et la courge 8 minutes dans l'huile.",
+      "Ajoutez le riz, remuez 2 minutes, puis versez le bouillon louche par louche pendant 18 minutes.",
+      "La courge doit s'écraser et colorer le riz. Ajoutez le beurre et le fromage hors du feu."
+    ]
+  },
+  {
+    "id": "curry-pois-chiches",
+    "nom": "Curry de pois chiches",
+    "type": "plat",
+    "preparation": 10,
+    "cuisson": 20,
+    "portions": 4,
+    "ingredients": [
+      "pois-chiche 480 g",
+      "lait-coco 40 cl",
+      "sauce-tomate/tomate 250 g",
+      "oignon 1",
+      "ail 2 gousse",
+      "gingembre 10 g ?",
+      "curry 3 cc",
+      "epinard 150 g ?",
+      "riz 250 g",
+      "huile 1 cs",
+      "sel"
+    ],
+    "etapes": [
+      "Faites cuire le riz.",
+      "Faites fondre l'oignon émincé 5 minutes dans l'huile. Ajoutez l'ail, le gingembre et le curry, remuez 1 minute.",
+      "Ajoutez les pois chiches égouttés, la tomate et le lait de coco. Laissez mijoter 15 minutes.",
+      "Ajoutez les épinards 2 minutes avant la fin, salez et servez avec le riz."
+    ]
+  },
+  {
+    "id": "dahl-lentilles",
+    "nom": "Dahl de lentilles corail",
+    "type": "plat",
+    "preparation": 10,
+    "cuisson": 20,
+    "portions": 4,
+    "ingredients": [
+      "lentille-corail 250 g",
+      "lait-coco 20 cl",
+      "oignon 1",
+      "ail 2 gousse",
+      "gingembre 10 g ?",
+      "curry 2 cc",
+      "cumin 1 cc",
+      "tomate/sauce-tomate 2",
+      "riz 200 g ?",
+      "huile 1 cs",
+      "sel"
+    ],
+    "etapes": [
+      "Rincez les lentilles à l'eau froide.",
+      "Faites fondre l'oignon dans l'huile, puis ajoutez l'ail, le gingembre et les épices pendant 1 minute.",
+      "Ajoutez les tomates en dés, les lentilles et 60 cl d'eau. Couvrez et cuisez 15 minutes.",
+      "Versez le lait de coco, salez et laissez épaissir 5 minutes. Servez avec du riz."
+    ]
+  },
+  {
+    "id": "curry-poulet",
+    "nom": "Curry de poulet au lait de coco",
+    "type": "plat",
+    "preparation": 10,
+    "cuisson": 20,
+    "portions": 4,
+    "ingredients": [
+      "poulet/dinde 500 g",
+      "lait-coco/creme 30 cl",
+      "oignon 1",
+      "poivron/courgette 1",
+      "ail 2 gousse",
+      "curry 3 cc",
+      "riz 250 g",
+      "huile 1 cs",
+      "sel"
+    ],
+    "etapes": [
+      "Faites cuire le riz. Coupez le poulet en morceaux.",
+      "Faites dorer le poulet 5 minutes dans l'huile, puis ajoutez l'oignon et le poivron émincés.",
+      "Ajoutez l'ail et le curry, remuez 1 minute, puis versez le lait de coco.",
+      "Laissez mijoter 12 minutes. Le poulet doit être cuit à cœur, sans partie rosée."
+    ]
+  },
+  {
+    "id": "poulet-roti-legumes",
+    "nom": "Poulet et légumes rôtis au four",
+    "type": "plat",
+    "preparation": 15,
+    "cuisson": 45,
+    "portions": 4,
+    "ingredients": [
+      "poulet 800 g",
+      "pomme-de-terre/patate-douce 600 g",
+      "carotte 3",
+      "oignon 1",
+      "ail 4 gousse",
+      "herbes-provence 2 cc",
+      "huile 3 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Préchauffez le four à 200 °C. Coupez les légumes en morceaux de même taille.",
+      "Mélangez-les sur une plaque avec l'huile, l'ail entier, les herbes, du sel et du poivre.",
+      "Posez les morceaux de poulet dessus et enfournez 45 minutes, en remuant les légumes à mi-cuisson.",
+      "Vérifiez le poulet : le jus doit couler clair et la chair ne plus être rosée."
+    ]
+  },
+  {
+    "id": "poulet-moutarde",
+    "nom": "Poulet à la moutarde",
+    "type": "plat",
+    "preparation": 5,
+    "cuisson": 20,
+    "portions": 2,
+    "ingredients": [
+      "poulet/dinde/porc 300 g",
+      "creme 15 cl",
+      "moutarde 2 cs",
+      "echalote/oignon 1",
+      "riz/pates 150 g",
+      "huile 1 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Faites cuire le riz ou les pâtes.",
+      "Faites dorer la viande 4 minutes de chaque côté dans l'huile. Réservez.",
+      "Faites fondre l'échalote émincée dans la poêle, puis ajoutez la moutarde et la crème.",
+      "Remettez la viande et laissez mijoter 8 minutes, jusqu'à ce qu'elle soit cuite à cœur."
+    ]
+  },
+  {
+    "id": "wok-nouilles",
+    "nom": "Nouilles sautées au poulet",
+    "type": "plat",
+    "preparation": 15,
+    "cuisson": 10,
+    "portions": 2,
+    "ingredients": [
+      "nouilles/pates 160 g",
+      "poulet/dinde/crevette/tofu 200 g",
+      "carotte 1",
+      "chou/poivron/brocoli 150 g",
+      "sauce-soja 3 cs",
+      "ail 1 gousse",
+      "gingembre 10 g ?",
+      "huile 2 cs",
+      "sesame 1 cs ?"
+    ],
+    "etapes": [
+      "Faites cuire les nouilles, rincez-les à l'eau froide et égouttez.",
+      "Coupez le poulet et les légumes en fines lanières.",
+      "Faites sauter le poulet 5 minutes à feu vif dans l'huile. Il doit être cuit à cœur. Ajoutez les légumes, l'ail et le gingembre pour 4 minutes.",
+      "Ajoutez les nouilles et la sauce soja, mélangez 2 minutes et parsemez de sésame."
+    ]
+  },
+  {
+    "id": "fajitas",
+    "nom": "Fajitas au poulet et poivrons",
+    "type": "plat",
+    "preparation": 15,
+    "cuisson": 12,
+    "portions": 4,
+    "ingredients": [
+      "tortilla 8",
+      "poulet/dinde/boeuf-hache 400 g",
+      "poivron 2",
+      "oignon 1",
+      "paprika 2 cc",
+      "cumin 1 cc",
+      "yaourt/creme 1 ?",
+      "salade 0.5 ?",
+      "huile 2 cs",
+      "sel"
+    ],
+    "etapes": [
+      "Coupez le poulet, les poivrons et l'oignon en lanières.",
+      "Faites dorer le poulet 6 minutes dans l'huile avec les épices et du sel, jusqu'à ce qu'il soit cuit à cœur.",
+      "Ajoutez l'oignon et les poivrons, faites sauter 6 minutes : ils doivent rester croquants.",
+      "Réchauffez les tortillas à la poêle, garnissez et ajoutez salade et yaourt."
+    ]
+  },
+  {
+    "id": "chili",
+    "nom": "Chili aux haricots rouges",
+    "type": "plat",
+    "preparation": 15,
+    "cuisson": 35,
+    "portions": 4,
+    "ingredients": [
+      "haricot-rouge 480 g",
+      "boeuf-hache 350 g",
+      "sauce-tomate 400 g",
+      "oignon 1",
+      "poivron 1",
+      "ail 2 gousse",
+      "cumin 2 cc",
+      "paprika 2 cc",
+      "mais 140 g ?",
+      "riz 250 g",
+      "huile 1 cs",
+      "sel"
+    ],
+    "etapes": [
+      "Faites fondre l'oignon et le poivron 6 minutes dans l'huile.",
+      "Ajoutez la viande et faites-la bien colorer, puis l'ail et les épices.",
+      "Ajoutez la tomate, les haricots rouges en boîte rincés, le maïs et un verre d'eau. Mijotez 25 minutes.",
+      "Salez et servez avec le riz cuit."
+    ]
+  },
+  {
+    "id": "chili-vegetarien",
+    "nom": "Chili végétarien",
+    "type": "plat",
+    "preparation": 15,
+    "cuisson": 30,
+    "portions": 4,
+    "ingredients": [
+      "haricot-rouge 480 g",
+      "sauce-tomate 400 g",
+      "mais 140 g",
+      "carotte 2",
+      "poivron 1",
+      "oignon 1",
+      "ail 2 gousse",
+      "cumin 2 cc",
+      "paprika 2 cc",
+      "chocolat 10 g ?",
+      "riz 250 g",
+      "huile 2 cs",
+      "sel"
+    ],
+    "etapes": [
+      "Coupez l'oignon, les carottes et le poivron en dés. Faites-les revenir 10 minutes dans l'huile.",
+      "Ajoutez l'ail et les épices, remuez 1 minute.",
+      "Ajoutez la tomate, les haricots en boîte rincés, le maïs et un verre d'eau. Mijotez 20 minutes.",
+      "Faites fondre le chocolat dans la sauce, salez et servez avec le riz."
+    ]
+  },
+  {
+    "id": "hachis-parmentier",
+    "nom": "Hachis parmentier",
+    "type": "plat",
+    "preparation": 20,
+    "cuisson": 45,
+    "portions": 4,
+    "ingredients": [
+      "pomme-de-terre 900 g",
+      "boeuf-hache 450 g",
+      "oignon 1",
+      "ail 1 gousse",
+      "lait 15 cl",
+      "beurre 40 g",
+      "emmental 60 g",
+      "concentre-tomate 1 cs ?",
+      "huile 1 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Faites cuire les pommes de terre épluchées 20 minutes dans l'eau salée.",
+      "Faites revenir l'oignon et l'ail, ajoutez la viande et le concentré, et faites bien cuire 8 minutes.",
+      "Écrasez les pommes de terre avec le lait chaud et le beurre.",
+      "Étalez la viande dans un plat, couvrez de purée et de fromage. Enfournez 20 minutes à 200 °C."
+    ]
+  },
+  {
+    "id": "parmentier-patate-douce",
+    "nom": "Parmentier de lentilles",
+    "type": "plat",
+    "preparation": 20,
+    "cuisson": 40,
+    "portions": 4,
+    "ingredients": [
+      "patate-douce/pomme-de-terre 900 g",
+      "lentille 250 g",
+      "oignon 1",
+      "carotte 2",
+      "sauce-tomate 200 g",
+      "herbes-provence 1 cc",
+      "huile 3 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Faites cuire les lentilles 25 minutes dans l'eau. Égouttez.",
+      "Faites cuire les patates douces en morceaux 15 minutes à l'eau salée, puis écrasez-les avec 2 cuillères d'huile.",
+      "Faites revenir l'oignon et les carottes en dés 8 minutes, ajoutez les lentilles, la tomate et les herbes.",
+      "Étalez les lentilles dans un plat, couvrez de purée et enfournez 15 minutes à 200 °C."
+    ]
+  },
+  {
+    "id": "tartiflette",
+    "nom": "Tartiflette",
+    "type": "plat",
+    "preparation": 20,
+    "cuisson": 45,
+    "portions": 4,
+    "saison": "hiver",
+    "ingredients": [
+      "pomme-de-terre 1000 g",
+      "raclette 450 g",
+      "lardons 200 g",
+      "oignon 2",
+      "creme 10 cl ?",
+      "poivre"
+    ],
+    "etapes": [
+      "Faites cuire les pommes de terre 20 minutes à l'eau, puis coupez-les en rondelles.",
+      "Faites dorer les lardons et les oignons émincés 10 minutes.",
+      "Préchauffez le four à 200 °C. Alternez dans un plat les pommes de terre et les lardons, ajoutez la crème.",
+      "Couvrez de fromage et enfournez 20 minutes, jusqu'à ce qu'il soit bien doré."
+    ]
+  },
+  {
+    "id": "gratin-dauphinois",
+    "nom": "Gratin dauphinois",
+    "type": "plat",
+    "preparation": 20,
+    "cuisson": 70,
+    "portions": 4,
+    "ingredients": [
+      "pomme-de-terre 1000 g",
+      "creme 30 cl",
+      "lait 30 cl",
+      "ail 1 gousse",
+      "beurre 15 g",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Préchauffez le four à 160 °C. Frottez le plat avec l'ail et beurrez-le.",
+      "Épluchez les pommes de terre et coupez-les en rondelles de 3 mm, sans les rincer.",
+      "Chauffez le lait et la crème avec du sel et du poivre. Rangez les pommes de terre et versez le mélange.",
+      "Enfournez 1 h 10. La lame d'un couteau doit entrer sans résistance."
+    ]
+  },
+  {
+    "id": "endives-jambon",
+    "nom": "Endives au jambon",
+    "type": "plat",
+    "preparation": 15,
+    "cuisson": 45,
+    "portions": 4,
+    "saison": "hiver",
+    "ingredients": [
+      "endive 4",
+      "jambon 4 tranche",
+      "beurre 35 g",
+      "farine 35 g",
+      "lait 45 cl",
+      "emmental 80 g",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Faites cuire les endives 20 minutes à la vapeur ou à l'eau. Égouttez-les très longuement.",
+      "Faites fondre le beurre, ajoutez la farine, remuez 1 minute, puis versez le lait en fouettant jusqu'à épaississement.",
+      "Préchauffez le four à 200 °C. Roulez chaque endive dans une tranche de jambon.",
+      "Rangez-les dans un plat, nappez de béchamel, couvrez de fromage et enfournez 20 minutes."
+    ]
+  },
+  {
+    "id": "saumon-four",
+    "nom": "Saumon rôti, citron et pommes de terre",
+    "type": "plat",
+    "preparation": 10,
+    "cuisson": 35,
+    "portions": 2,
+    "ingredients": [
+      "saumon/poisson-blanc 280 g",
+      "pomme-de-terre 400 g",
+      "citron 0.5",
+      "creme/yaourt 5 cl ?",
+      "herbes 0.25 bouquet ?",
+      "huile 2 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Préchauffez le four à 200 °C. Coupez les pommes de terre en petits quartiers, huilez, salez et enfournez 20 minutes.",
+      "Ajoutez le saumon sur la plaque avec des rondelles de citron.",
+      "Poursuivez la cuisson 12 à 15 minutes : le poisson doit se détacher facilement.",
+      "Mélangez la crème et les herbes, et servez à côté."
+    ]
+  },
+  {
+    "id": "poisson-papillote",
+    "nom": "Poisson en papillote aux légumes",
+    "type": "plat",
+    "preparation": 12,
+    "cuisson": 20,
+    "portions": 2,
+    "ingredients": [
+      "poisson-blanc/saumon 300 g",
+      "courgette/poireau/fenouil 1",
+      "carotte 1",
+      "citron 0.5",
+      "huile 1 cs",
+      "herbes 0.25 bouquet ?",
+      "riz 120 g ?",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Préchauffez le four à 190 °C. Taillez les légumes en fins bâtonnets.",
+      "Répartissez-les sur deux feuilles de papier cuisson, posez le poisson, le citron et un filet d'huile.",
+      "Salez, poivrez et fermez bien les papillotes.",
+      "Enfournez 20 minutes et servez avec du riz."
+    ]
+  },
+  {
+    "id": "moules-marinieres",
+    "nom": "Moules marinières",
+    "type": "plat",
+    "preparation": 15,
+    "cuisson": 10,
+    "portions": 2,
+    "ingredients": [
+      "moule 1000 g",
+      "echalote/oignon 2",
+      "ail 1 gousse",
+      "beurre 20 g",
+      "herbes 0.5 bouquet ?",
+      "vinaigre 1 cs",
+      "poivre"
+    ],
+    "etapes": [
+      "Rincez les moules et retirez les filaments. Jetez celles qui sont cassées ou qui restent ouvertes quand on les tapote.",
+      "Faites fondre les échalotes et l'ail dans le beurre 3 minutes. Ajoutez le vinaigre et 10 cl d'eau.",
+      "Ajoutez les moules, couvrez et cuisez 5 minutes à feu vif en secouant.",
+      "Jetez celles qui sont restées fermées. Poivrez et ajoutez les herbes."
+    ]
+  },
+  {
+    "id": "crevettes-ail",
+    "nom": "Crevettes à l'ail et riz citronné",
+    "type": "plat",
+    "preparation": 10,
+    "cuisson": 12,
+    "portions": 2,
+    "ingredients": [
+      "crevette 300 g",
+      "riz 140 g",
+      "ail 3 gousse",
+      "citron 1",
+      "beurre/huile 20 g",
+      "herbes 0.25 bouquet ?",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Faites cuire le riz.",
+      "Faites fondre le beurre, ajoutez l'ail haché 30 secondes, puis les crevettes.",
+      "Cuisez 3 à 4 minutes en les retournant : elles doivent être roses et opaques.",
+      "Ajoutez le jus d'un demi-citron. Mélangez le zeste au riz et servez."
+    ]
+  },
+  {
+    "id": "ratatouille",
+    "nom": "Ratatouille",
+    "type": "plat",
+    "preparation": 20,
+    "cuisson": 50,
+    "portions": 4,
+    "saison": "ete",
+    "ingredients": [
+      "aubergine 1",
+      "courgette 2",
+      "poivron 2",
+      "tomate/sauce-tomate 4",
+      "oignon 1",
+      "ail 3 gousse",
+      "herbes-provence 2 cc",
+      "huile 4 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Coupez tous les légumes en dés de 2 cm.",
+      "Faites dorer l'aubergine 8 minutes dans la moitié de l'huile, puis réservez.",
+      "Faites revenir l'oignon, les poivrons et les courgettes 10 minutes dans le reste d'huile.",
+      "Ajoutez les tomates, l'ail, les herbes et l'aubergine. Mijotez 30 minutes à feu doux."
+    ]
+  },
+  {
+    "id": "gratin-chou-fleur",
+    "nom": "Gratin de chou-fleur",
+    "type": "plat",
+    "preparation": 15,
+    "cuisson": 35,
+    "portions": 4,
+    "ingredients": [
+      "chou-fleur/brocoli 900 g",
+      "beurre 40 g",
+      "farine 40 g",
+      "lait 50 cl",
+      "emmental/comte 100 g",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Faites cuire le chou-fleur en bouquets 10 minutes à l'eau salée. Égouttez bien.",
+      "Faites fondre le beurre, ajoutez la farine, remuez 1 minute, puis versez le lait en fouettant jusqu'à épaississement.",
+      "Préchauffez le four à 200 °C. Mélangez la sauce avec la moitié du fromage.",
+      "Nappez le chou-fleur, couvrez du reste de fromage et enfournez 20 minutes."
+    ]
+  },
+  {
+    "id": "gratin-courgettes",
+    "nom": "Gratin de courgettes à la feta",
+    "type": "plat",
+    "preparation": 15,
+    "cuisson": 30,
+    "portions": 4,
+    "ingredients": [
+      "courgette 4",
+      "oeuf 3",
+      "creme/yaourt/ricotta 15 cl",
+      "feta/chevre 120 g",
+      "ail 1 gousse",
+      "huile 1 cs",
+      "poivre"
+    ],
+    "etapes": [
+      "Préchauffez le four à 180 °C. Coupez les courgettes en rondelles.",
+      "Faites-les sauter 10 minutes dans l'huile avec l'ail, pour qu'elles rendent leur eau. Égouttez.",
+      "Battez les œufs avec la crème et du poivre, ajoutez la feta émiettée.",
+      "Mélangez aux courgettes, versez dans un plat et enfournez 25 minutes."
+    ]
+  },
+  {
+    "id": "galettes-courgette",
+    "nom": "Galettes de courgettes",
+    "type": "plat",
+    "preparation": 15,
+    "cuisson": 15,
+    "portions": 2,
+    "ingredients": [
+      "courgette/carotte 2",
+      "oeuf 2",
+      "farine 60 g",
+      "feta/emmental/parmesan 60 g",
+      "herbes 0.25 bouquet ?",
+      "huile 3 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Râpez les courgettes, salez-les, attendez 10 minutes et pressez-les fort dans un torchon.",
+      "Mélangez-les avec les œufs, la farine, le fromage et les herbes.",
+      "Déposez des cuillerées dans l'huile chaude et aplatissez-les.",
+      "Cuisez 3 à 4 minutes par face, jusqu'à ce qu'elles soient bien dorées."
+    ]
+  },
+  {
+    "id": "gnocchis-poeles",
+    "nom": "Gnocchis poêlés aux tomates",
+    "type": "plat",
+    "preparation": 5,
+    "cuisson": 15,
+    "portions": 2,
+    "ingredients": [
+      "gnocchi 400 g",
+      "tomate/sauce-tomate 3",
+      "mozzarella/parmesan 100 g",
+      "ail 1 gousse",
+      "herbes 0.25 bouquet ?",
+      "huile 2 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Faites dorer les gnocchis 8 minutes à la poêle avec l'huile, sans les bouillir avant.",
+      "Ajoutez l'ail et les tomates en morceaux, salez et laissez compoter 5 minutes.",
+      "Déchirez la mozzarella par-dessus et couvrez 1 minute.",
+      "Poivrez et ajoutez les herbes."
+    ]
+  },
+  {
+    "id": "pizza-maison",
+    "nom": "Pizza du frigo",
+    "type": "plat",
+    "preparation": 10,
+    "cuisson": 15,
+    "portions": 2,
+    "ingredients": [
+      "pate-pizza 1",
+      "sauce-tomate 150 g",
+      "mozzarella/emmental/chevre 125 g",
+      "champignon/poivron/courgette 100 g",
+      "jambon/chorizo/thon 2 tranche ?",
+      "herbes-provence 1 cc"
+    ],
+    "etapes": [
+      "Préchauffez le four à 230 °C avec la plaque dedans.",
+      "Étalez la pâte sur du papier cuisson et couvrez de sauce tomate.",
+      "Ajoutez les légumes en fines lamelles, la garniture et le fromage.",
+      "Glissez sur la plaque chaude et cuisez 12 à 15 minutes."
+    ]
+  },
+  {
+    "id": "quesadillas",
+    "nom": "Quesadillas express",
+    "type": "plat",
+    "preparation": 5,
+    "cuisson": 8,
+    "portions": 2,
+    "ingredients": [
+      "tortilla 4",
+      "emmental/comte/raclette 120 g",
+      "haricot-rouge/mais/poulet 120 g",
+      "poivron/tomate 1 ?",
+      "paprika 1 cc"
+    ],
+    "etapes": [
+      "Répartissez le fromage sur deux tortillas.",
+      "Ajoutez la garniture (déjà cuite s'il s'agit de poulet), le poivron en petits dés et le paprika.",
+      "Couvrez avec les deux autres tortillas et appuyez.",
+      "Cuisez 3 à 4 minutes par face à la poêle sèche, puis coupez en parts."
+    ]
+  },
+  {
+    "id": "tofu-croustillant",
+    "nom": "Tofu croustillant au sésame",
+    "type": "plat",
+    "preparation": 10,
+    "cuisson": 15,
+    "portions": 2,
+    "ingredients": [
+      "tofu 250 g",
+      "brocoli/haricot-vert/chou 250 g",
+      "sauce-soja 3 cs",
+      "miel/sucre 1 cs",
+      "sesame 1 cs ?",
+      "ail 1 gousse",
+      "riz 140 g",
+      "huile 2 cs"
+    ],
+    "etapes": [
+      "Faites cuire le riz. Pressez le tofu dans un torchon et coupez-le en dés.",
+      "Faites-le dorer 8 minutes dans l'huile, sur toutes les faces. Réservez.",
+      "Faites sauter le brocoli en petits bouquets 5 minutes avec l'ail et un peu d'eau.",
+      "Ajoutez la sauce soja, le miel et le tofu. Laissez napper 1 minute et parsemez de sésame."
+    ]
+  },
+  {
+    "id": "porc-caramel",
+    "nom": "Porc sauce soja et miel",
+    "type": "plat",
+    "preparation": 10,
+    "cuisson": 20,
+    "portions": 2,
+    "ingredients": [
+      "porc/poulet 300 g",
+      "sauce-soja 3 cs",
+      "miel/sucre 2 cs",
+      "ail 2 gousse",
+      "oignon 1",
+      "riz 140 g",
+      "huile 1 cs",
+      "poivre"
+    ],
+    "etapes": [
+      "Faites cuire le riz. Coupez la viande en fines lamelles.",
+      "Saisissez-la 5 minutes à feu vif dans l'huile avec l'oignon émincé.",
+      "Ajoutez l'ail, la sauce soja, le miel et 5 cl d'eau.",
+      "Laissez réduire 8 minutes : la sauce doit napper et la viande être cuite à cœur."
+    ]
+  },
+  {
+    "id": "steak-puree",
+    "nom": "Steak et purée maison",
+    "type": "plat",
+    "preparation": 10,
+    "cuisson": 25,
+    "portions": 2,
+    "ingredients": [
+      "steak 260 g",
+      "pomme-de-terre 500 g",
+      "lait 10 cl",
+      "beurre 35 g",
+      "echalote 1 ?",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Sortez la viande du frigo. Faites cuire les pommes de terre épluchées 20 minutes à l'eau salée.",
+      "Écrasez-les avec le lait chaud et 25 g de beurre.",
+      "Faites chauffer une poêle avec le reste de beurre et saisissez la viande 2 à 3 minutes par face.",
+      "Laissez reposer 3 minutes et faites revenir l'échalote dans la poêle pour le jus."
+    ]
+  },
+  {
+    "id": "boeuf-carottes",
+    "nom": "Bœuf carottes",
+    "type": "plat",
+    "preparation": 20,
+    "cuisson": 150,
+    "portions": 4,
+    "saison": "hiver",
+    "ingredients": [
+      "boeuf 800 g",
+      "carotte 6",
+      "oignon 1",
+      "ail 2 gousse",
+      "farine 20 g",
+      "bouillon 1",
+      "concentre-tomate 1 cs",
+      "herbes-provence 1 cc",
+      "huile 2 cs",
+      "poivre"
+    ],
+    "etapes": [
+      "Faites colorer la viande en morceaux 8 minutes dans l'huile, en plusieurs fois.",
+      "Ajoutez l'oignon et l'ail, saupoudrez de farine et remuez 1 minute.",
+      "Ajoutez le concentré, les herbes, le bouillon et 80 cl d'eau. Couvrez et mijotez 1 h 15 à feu doux.",
+      "Ajoutez les carottes en rondelles et poursuivez 1 heure, jusqu'à ce que la viande soit fondante."
+    ]
+  },
+  {
+    "id": "saucisses-lentilles",
+    "nom": "Saucisses aux lentilles",
+    "type": "plat",
+    "preparation": 10,
+    "cuisson": 35,
+    "portions": 4,
+    "ingredients": [
+      "saucisse 4",
+      "lentille 300 g",
+      "carotte 2",
+      "oignon 1",
+      "ail 1 gousse",
+      "herbes-provence 1 cc",
+      "moutarde 1 cs ?",
+      "huile 1 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Faites dorer les saucisses 5 minutes dans l'huile, puis réservez.",
+      "Faites suer l'oignon et les carottes en dés 5 minutes, ajoutez l'ail et les herbes.",
+      "Ajoutez les lentilles rincées, couvrez d'eau à hauteur de deux doigts et posez les saucisses dessus.",
+      "Mijotez 25 minutes, à couvert. Salez à la fin et servez avec la moutarde."
+    ]
+  },
+  {
+    "id": "agneau-couscous",
+    "nom": "Couscous d'agneau aux légumes",
+    "type": "plat",
+    "preparation": 20,
+    "cuisson": 60,
+    "portions": 4,
+    "ingredients": [
+      "agneau/poulet 700 g",
+      "couscous 300 g",
+      "carotte 3",
+      "courgette 2",
+      "navet 2 ?",
+      "pois-chiche 240 g",
+      "oignon 1",
+      "concentre-tomate 2 cs",
+      "cumin 2 cc",
+      "paprika 1 cc",
+      "huile 2 cs",
+      "sel"
+    ],
+    "etapes": [
+      "Faites dorer la viande et l'oignon 8 minutes dans l'huile. Ajoutez les épices et le concentré.",
+      "Couvrez de 1 litre d'eau, salez et mijotez 25 minutes.",
+      "Ajoutez les carottes et les navets pour 15 minutes, puis les courgettes et les pois chiches pour 15 minutes.",
+      "Faites gonfler la semoule avec le même volume d'eau bouillante, 5 minutes à couvert. Égrenez et servez."
+    ]
+  },
+  {
+    "id": "soupe-legumes",
+    "nom": "Soupe de légumes",
+    "type": "soupe",
+    "preparation": 15,
+    "cuisson": 25,
+    "portions": 4,
+    "ingredients": [
+      "carotte 3",
+      "poireau 2",
+      "pomme-de-terre 300 g",
+      "oignon 1",
+      "navet/celeri 1 ?",
+      "bouillon 1 ?",
+      "creme 5 cl ?",
+      "huile 1 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Lavez et coupez tous les légumes en morceaux.",
+      "Faites-les revenir 5 minutes dans l'huile.",
+      "Couvrez de 1 litre d'eau, ajoutez le bouillon et cuisez 20 minutes.",
+      "Mixez, rectifiez le sel et ajoutez la crème."
+    ]
+  },
+  {
+    "id": "soupe-courge",
+    "nom": "Velouté de courge",
+    "type": "soupe",
+    "preparation": 15,
+    "cuisson": 25,
+    "portions": 4,
+    "saison": "automne",
+    "ingredients": [
+      "courge 900 g",
+      "pomme-de-terre/carotte 200 g",
+      "oignon 1",
+      "lait-coco/creme 10 cl ?",
+      "bouillon 1 ?",
+      "huile 1 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Coupez la courge en morceaux. La peau du potimarron se garde, celle de la butternut s'épluche.",
+      "Faites fondre l'oignon dans l'huile, ajoutez la courge et les pommes de terre.",
+      "Couvrez d'eau à hauteur, ajoutez le bouillon et cuisez 20 minutes.",
+      "Mixez finement avec le lait de coco et poivrez."
+    ]
+  },
+  {
+    "id": "soupe-lentilles-corail",
+    "nom": "Soupe de lentilles corail à la tomate",
+    "type": "soupe",
+    "preparation": 10,
+    "cuisson": 20,
+    "portions": 4,
+    "ingredients": [
+      "lentille-corail 200 g",
+      "sauce-tomate/tomate 400 g",
+      "carotte 2",
+      "oignon 1",
+      "ail 1 gousse",
+      "cumin 2 cc",
+      "citron 0.5 ?",
+      "huile 1 cs",
+      "sel"
+    ],
+    "etapes": [
+      "Faites suer l'oignon et les carottes en rondelles 5 minutes dans l'huile.",
+      "Ajoutez l'ail et le cumin, puis les lentilles rincées et la tomate.",
+      "Versez 80 cl d'eau et cuisez 15 minutes.",
+      "Mixez plus ou moins finement, salez et ajoutez un trait de citron."
+    ]
+  },
+  {
+    "id": "soupe-oignon",
+    "nom": "Soupe à l'oignon gratinée",
+    "type": "soupe",
+    "preparation": 10,
+    "cuisson": 45,
+    "portions": 4,
+    "saison": "hiver",
+    "ingredients": [
+      "oignon 6",
+      "beurre 30 g",
+      "farine 20 g",
+      "bouillon 2",
+      "pain 150 g",
+      "emmental/comte 100 g",
+      "poivre"
+    ],
+    "etapes": [
+      "Émincez les oignons et faites-les fondre 25 minutes à feu doux dans le beurre, jusqu'à ce qu'ils soient bien bruns.",
+      "Saupoudrez de farine, remuez, puis versez 1,2 litre d'eau et les bouillons. Cuisez 15 minutes.",
+      "Répartissez la soupe dans des bols, posez le pain grillé et le fromage.",
+      "Passez 5 minutes sous le gril du four."
+    ]
+  },
+  {
+    "id": "veloute-champignons",
+    "nom": "Velouté de champignons",
+    "type": "soupe",
+    "preparation": 10,
+    "cuisson": 20,
+    "portions": 2,
+    "ingredients": [
+      "champignon 400 g",
+      "pomme-de-terre 150 g",
+      "echalote/oignon 1",
+      "creme 10 cl",
+      "beurre/huile 15 g",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Émincez les champignons et l'échalote. Faites-les revenir 8 minutes dans le beurre.",
+      "Ajoutez la pomme de terre en petits dés et 50 cl d'eau. Salez et cuisez 12 minutes.",
+      "Mixez finement avec la crème.",
+      "Poivrez et servez, avec quelques champignons gardés entiers si vous voulez."
+    ]
+  },
+  {
+    "id": "gaspacho",
+    "nom": "Gaspacho",
+    "type": "soupe",
+    "preparation": 15,
+    "cuisson": 0,
+    "portions": 4,
+    "saison": "ete",
+    "ingredients": [
+      "tomate 6",
+      "concombre 0.5",
+      "poivron 1",
+      "ail 1 gousse",
+      "pain 50 g ?",
+      "huile 4 cs",
+      "vinaigre 1 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Coupez grossièrement les tomates, le concombre épluché et le poivron.",
+      "Mixez-les longuement avec l'ail, le pain, l'huile et le vinaigre.",
+      "Ajoutez un peu d'eau froide pour ajuster la texture, puis salez.",
+      "Gardez au moins 1 heure au frais avant de servir."
+    ]
+  },
+  {
+    "id": "minestrone",
+    "nom": "Minestrone",
+    "type": "soupe",
+    "preparation": 15,
+    "cuisson": 30,
+    "portions": 4,
+    "ingredients": [
+      "haricot-blanc/pois-chiche 240 g",
+      "pates 100 g",
+      "carotte 2",
+      "courgette/poireau 1",
+      "sauce-tomate/tomate 300 g",
+      "oignon 1",
+      "ail 1 gousse",
+      "parmesan 30 g ?",
+      "huile 2 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Coupez les légumes en petits dés et faites-les revenir 8 minutes dans l'huile avec l'ail.",
+      "Ajoutez la tomate et 1 litre d'eau. Salez et cuisez 12 minutes.",
+      "Ajoutez les haricots en boîte rincés et les pâtes, et poursuivez jusqu'à ce que les pâtes soient cuites.",
+      "Servez avec du parmesan et un filet d'huile."
+    ]
+  },
+  {
+    "id": "salade-lentilles",
+    "nom": "Salade de lentilles à la feta",
+    "type": "salade",
+    "preparation": 10,
+    "cuisson": 25,
+    "portions": 2,
+    "ingredients": [
+      "lentille 160 g",
+      "feta/chevre 80 g",
+      "echalote/oignon 1",
+      "carotte 1",
+      "moutarde 1 cs",
+      "huile 2 cs",
+      "vinaigre 1 cs",
+      "herbes 0.25 bouquet ?",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Faites cuire les lentilles 25 minutes dans l'eau. Égouttez et laissez tiédir.",
+      "Mélangez la moutarde, le vinaigre et l'huile, puis ajoutez l'échalote ciselée.",
+      "Râpez la carotte et mélangez-la aux lentilles avec la sauce.",
+      "Émiettez la feta, ajoutez les herbes et poivrez."
+    ]
+  },
+  {
+    "id": "taboule",
+    "nom": "Taboulé",
+    "type": "salade",
+    "preparation": 20,
+    "cuisson": 0,
+    "portions": 4,
+    "saison": "ete",
+    "ingredients": [
+      "couscous/boulgour 200 g",
+      "tomate 3",
+      "concombre 0.5",
+      "herbes 1 bouquet",
+      "citron 2",
+      "oignon 0.5",
+      "huile 4 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Versez 20 cl d'eau bouillante salée sur la semoule, couvrez 5 minutes et égrenez.",
+      "Coupez les tomates, le concombre et l'oignon en tout petits dés. Ciselez les herbes.",
+      "Mélangez avec la semoule, le jus des citrons et l'huile.",
+      "Laissez reposer au moins 1 heure au frais."
+    ]
+  },
+  {
+    "id": "salade-pates",
+    "nom": "Salade de pâtes complète",
+    "type": "salade",
+    "preparation": 10,
+    "cuisson": 12,
+    "portions": 4,
+    "ingredients": [
+      "pates 300 g",
+      "tomate 3",
+      "thon/jambon/poulet 150 g",
+      "mais 140 g",
+      "olive 50 g ?",
+      "mozzarella/feta/emmental 120 g ?",
+      "huile 3 cs",
+      "vinaigre 1 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Faites cuire les pâtes, rincez-les à l'eau froide et égouttez.",
+      "Coupez les tomates et le fromage en dés.",
+      "Mélangez avec le thon (ou une viande déjà cuite), le maïs et les olives.",
+      "Assaisonnez avec l'huile, le vinaigre, du sel et du poivre."
+    ]
+  },
+  {
+    "id": "salade-pois-chiches",
+    "nom": "Salade de pois chiches citronnée",
+    "type": "salade",
+    "preparation": 12,
+    "cuisson": 0,
+    "portions": 2,
+    "ingredients": [
+      "pois-chiche 240 g",
+      "concombre/poivron 0.5",
+      "tomate 2",
+      "oignon 0.5",
+      "citron 1",
+      "cumin 1 cc",
+      "huile 2 cs",
+      "herbes 0.25 bouquet ?",
+      "sel"
+    ],
+    "etapes": [
+      "Rincez et égouttez les pois chiches.",
+      "Coupez le concombre, les tomates et l'oignon en petits dés.",
+      "Mélangez le jus de citron, l'huile, le cumin et du sel.",
+      "Assemblez le tout, ajoutez les herbes et laissez reposer 10 minutes."
+    ]
+  },
+  {
+    "id": "salade-chevre-chaud",
+    "nom": "Salade de chèvre chaud",
+    "type": "salade",
+    "preparation": 10,
+    "cuisson": 8,
+    "portions": 2,
+    "ingredients": [
+      "salade 1",
+      "chevre 120 g",
+      "pain 100 g",
+      "noix 30 g ?",
+      "pomme/poire 1 ?",
+      "miel 1 cs ?",
+      "moutarde 1 cc",
+      "huile 2 cs",
+      "vinaigre 1 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Préchauffez le gril du four. Lavez et essorez la salade.",
+      "Posez des rondelles de chèvre sur des tranches de pain, avec un filet de miel. Gratinez 5 à 8 minutes en surveillant.",
+      "Mélangez la moutarde, le vinaigre et l'huile.",
+      "Dressez la salade avec la pomme en lamelles, les noix et les toasts chauds."
+    ]
+  },
+  {
+    "id": "salade-endives-noix",
+    "nom": "Salade d'endives, pomme et noix",
+    "type": "salade",
+    "preparation": 10,
+    "cuisson": 0,
+    "portions": 2,
+    "saison": "hiver",
+    "ingredients": [
+      "endive 3",
+      "pomme/poire 1",
+      "noix 40 g",
+      "comte/raclette/chevre 60 g",
+      "moutarde 1 cs",
+      "huile 2 cs",
+      "vinaigre 1 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Coupez les endives en rondelles, la pomme en dés et le fromage en petits cubes.",
+      "Mélangez la moutarde, le vinaigre, l'huile, du sel et du poivre.",
+      "Ajoutez la sauce et les noix concassées, puis mélangez.",
+      "Servez aussitôt pour garder le croquant."
+    ]
+  },
+  {
+    "id": "salade-betterave",
+    "nom": "Salade de betterave et lentilles",
+    "type": "salade",
+    "preparation": 10,
+    "cuisson": 25,
+    "portions": 2,
+    "ingredients": [
+      "betterave 250 g",
+      "lentille/pois-chiche 120 g",
+      "chevre/feta 60 g ?",
+      "noix 20 g ?",
+      "echalote 1",
+      "moutarde 1 cc",
+      "huile 2 cs",
+      "vinaigre 1 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Faites cuire les lentilles 25 minutes dans l'eau et laissez-les tiédir. Des pois chiches en boîte se rincent simplement.",
+      "Coupez les betteraves cuites en dés.",
+      "Mélangez la moutarde, le vinaigre, l'huile et l'échalote ciselée.",
+      "Assemblez, ajoutez le fromage émietté et les noix."
+    ]
+  },
+  {
+    "id": "coleslaw",
+    "nom": "Coleslaw",
+    "type": "salade",
+    "preparation": 15,
+    "cuisson": 0,
+    "portions": 4,
+    "ingredients": [
+      "chou 400 g",
+      "carotte 3",
+      "mayonnaise 2 cs",
+      "yaourt 1",
+      "moutarde 1 cc",
+      "vinaigre 1 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Émincez le chou très finement et râpez les carottes.",
+      "Mélangez la mayonnaise, le yaourt, la moutarde et le vinaigre.",
+      "Ajoutez la sauce aux légumes, salez et poivrez.",
+      "Laissez reposer 30 minutes au frais avant de servir."
+    ]
+  },
+  {
+    "id": "poke-saumon",
+    "nom": "Bol de riz au saumon fumé",
+    "type": "salade",
+    "preparation": 15,
+    "cuisson": 12,
+    "portions": 2,
+    "ingredients": [
+      "riz 150 g",
+      "saumon-fume 120 g",
+      "avocat 1",
+      "concombre 0.5",
+      "carotte 1",
+      "sauce-soja 2 cs",
+      "sesame 1 cs ?",
+      "citron 0.5"
+    ],
+    "etapes": [
+      "Faites cuire le riz et laissez-le tiédir.",
+      "Coupez l'avocat et le concombre en lamelles, râpez la carotte.",
+      "Répartissez le riz dans deux bols et disposez la garniture dessus.",
+      "Mélangez la sauce soja et le jus de citron, arrosez et parsemez de sésame."
+    ]
+  },
+  {
+    "id": "tartines-avocat",
+    "nom": "Tartines avocat et œuf",
+    "type": "petit-dejeuner",
+    "preparation": 5,
+    "cuisson": 6,
+    "portions": 2,
+    "ingredients": [
+      "pain/pain-de-mie 120 g",
+      "avocat 1",
+      "oeuf 2",
+      "citron 0.25",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Plongez les œufs 6 minutes dans l'eau bouillante, puis refroidissez-les et écalez-les.",
+      "Grillez le pain.",
+      "Écrasez l'avocat avec le jus de citron, du sel et du poivre.",
+      "Tartinez et posez un œuf coupé en deux sur chaque tartine."
+    ]
+  },
+  {
+    "id": "wrap-houmous",
+    "nom": "Wrap houmous et crudités",
+    "type": "salade",
+    "preparation": 10,
+    "cuisson": 0,
+    "portions": 2,
+    "ingredients": [
+      "tortilla 2",
+      "houmous 100 g",
+      "carotte 1",
+      "concombre/salade/poivron 0.5",
+      "feta 50 g ?",
+      "herbes 0.25 bouquet ?"
+    ],
+    "etapes": [
+      "Tartinez les tortillas de houmous en laissant 2 cm de bord.",
+      "Râpez la carotte et coupez le concombre en bâtonnets.",
+      "Répartissez les légumes, la feta et les herbes.",
+      "Repliez les côtés, roulez bien serré et coupez en deux."
+    ]
+  },
+  {
+    "id": "pain-perdu",
+    "nom": "Pain perdu",
+    "type": "petit-dejeuner",
+    "preparation": 5,
+    "cuisson": 10,
+    "portions": 2,
+    "ingredients": [
+      "pain/pain-de-mie 180 g",
+      "oeuf 2",
+      "lait 20 cl",
+      "sucre 20 g",
+      "beurre 15 g",
+      "cannelle 0.5 cc ?"
+    ],
+    "etapes": [
+      "Fouettez les œufs, le lait, le sucre et la cannelle.",
+      "Trempez les tranches de pain, une minute par face si le pain est très sec.",
+      "Faites mousser le beurre à la poêle.",
+      "Dorez les tranches 3 à 4 minutes de chaque côté et servez chaud."
+    ]
+  },
+  {
+    "id": "pancakes-banane",
+    "nom": "Pancakes à la banane",
+    "type": "petit-dejeuner",
+    "preparation": 5,
+    "cuisson": 10,
+    "portions": 2,
+    "ingredients": [
+      "banane 2",
+      "oeuf 2",
+      "flocon-avoine/farine 60 g",
+      "cannelle 0.5 cc ?",
+      "beurre/huile 10 g"
+    ],
+    "etapes": [
+      "Écrasez les bananes à la fourchette. Plus elles sont mûres, mieux c'est.",
+      "Ajoutez les œufs et les flocons, puis laissez gonfler 5 minutes.",
+      "Déposez de petites louches dans une poêle beurrée, à feu moyen.",
+      "Cuisez 2 minutes par face, en les retournant quand des bulles apparaissent."
+    ]
+  },
+  {
+    "id": "crepes",
+    "nom": "Crêpes",
+    "type": "dessert",
+    "preparation": 10,
+    "cuisson": 25,
+    "portions": 4,
+    "ingredients": [
+      "farine 250 g",
+      "oeuf 4",
+      "lait 50 cl",
+      "beurre/huile 30 g",
+      "sucre 20 g ?",
+      "sel"
+    ],
+    "etapes": [
+      "Mettez la farine et une pincée de sel dans un saladier, puis creusez un puits.",
+      "Ajoutez les œufs et mélangez en versant le lait petit à petit pour éviter les grumeaux.",
+      "Ajoutez le beurre fondu et laissez reposer 30 minutes si possible.",
+      "Cuisez les crêpes dans une poêle bien chaude, environ 1 minute par face."
+    ]
+  },
+  {
+    "id": "porridge-pomme",
+    "nom": "Porridge à la pomme",
+    "type": "petit-dejeuner",
+    "preparation": 5,
+    "cuisson": 8,
+    "portions": 2,
+    "ingredients": [
+      "flocon-avoine 90 g",
+      "lait 40 cl",
+      "pomme/poire/banane 1",
+      "cannelle 0.5 cc ?",
+      "miel/sucre 1 cs ?",
+      "noix/amande 20 g ?"
+    ],
+    "etapes": [
+      "Coupez la pomme en petits dés.",
+      "Versez les flocons, le lait et la pomme dans une casserole.",
+      "Cuisez 6 à 8 minutes à feu doux en remuant, jusqu'à ce que ce soit crémeux.",
+      "Ajoutez la cannelle, le miel et les noix."
+    ]
+  },
+  {
+    "id": "compote-maison",
+    "nom": "Compote de pommes",
+    "type": "dessert",
+    "preparation": 10,
+    "cuisson": 20,
+    "portions": 4,
+    "ingredients": [
+      "pomme/poire 6",
+      "cannelle 0.5 cc ?",
+      "sucre 20 g ?",
+      "citron 0.25 ?"
+    ],
+    "etapes": [
+      "Épluchez les pommes et coupez-les en morceaux, en retirant les parties abîmées.",
+      "Mettez-les dans une casserole avec 5 cl d'eau et le jus de citron.",
+      "Couvrez et cuisez 20 minutes à feu doux en remuant de temps en temps.",
+      "Écrasez ou mixez, puis goûtez avant d'ajouter du sucre."
+    ]
+  },
+  {
+    "id": "crumble",
+    "nom": "Crumble aux fruits",
+    "type": "dessert",
+    "preparation": 15,
+    "cuisson": 35,
+    "portions": 4,
+    "ingredients": [
+      "pomme/poire/peche/framboise 5",
+      "farine 120 g",
+      "beurre 80 g",
+      "sucre 80 g",
+      "flocon-avoine/amande 40 g ?"
+    ],
+    "etapes": [
+      "Préchauffez le four à 180 °C. Coupez les fruits en morceaux dans un plat.",
+      "Du bout des doigts, mélangez la farine, le sucre, les flocons et le beurre froid jusqu'à obtenir un sable grossier.",
+      "Répartissez sur les fruits sans tasser.",
+      "Enfournez 35 minutes, jusqu'à ce que le dessus soit doré."
+    ]
+  },
+  {
+    "id": "banana-bread",
+    "nom": "Cake à la banane",
+    "type": "dessert",
+    "preparation": 15,
+    "cuisson": 50,
+    "portions": 6,
+    "ingredients": [
+      "banane 3",
+      "farine 200 g",
+      "oeuf 2",
+      "sucre 80 g",
+      "beurre/huile 80 g",
+      "levure 1 sachet",
+      "noix/chocolat 50 g ?"
+    ],
+    "etapes": [
+      "Préchauffez le four à 175 °C. Écrasez les bananes bien mûres.",
+      "Mélangez avec les œufs, le sucre et le beurre fondu.",
+      "Ajoutez la farine et la levure sans trop travailler, puis les noix.",
+      "Versez dans un moule à cake et enfournez 50 minutes. La lame d'un couteau doit ressortir sèche."
+    ]
+  },
+  {
+    "id": "gateau-yaourt",
+    "nom": "Gâteau au yaourt",
+    "type": "dessert",
+    "preparation": 10,
+    "cuisson": 35,
+    "portions": 6,
+    "ingredients": [
+      "yaourt 1",
+      "farine 200 g",
+      "sucre 150 g",
+      "oeuf 3",
+      "huile 6 cs",
+      "levure 1 sachet",
+      "citron/pomme 1 ?"
+    ],
+    "etapes": [
+      "Préchauffez le four à 180 °C.",
+      "Mélangez le yaourt, le sucre et les œufs, puis la farine et la levure.",
+      "Ajoutez l'huile, et le zeste du citron ou la pomme en petits dés.",
+      "Versez dans un moule beurré et enfournez 35 minutes."
+    ]
+  },
+  {
+    "id": "mousse-chocolat",
+    "nom": "Mousse au chocolat",
+    "type": "dessert",
+    "preparation": 15,
+    "cuisson": 5,
+    "portions": 4,
+    "ingredients": [
+      "chocolat 180 g",
+      "oeuf 5",
+      "sucre 15 g ?",
+      "sel"
+    ],
+    "etapes": [
+      "Faites fondre le chocolat au bain-marie et laissez-le tiédir.",
+      "Séparez les blancs des jaunes. Utilisez des œufs très frais, ils restent crus.",
+      "Mélangez les jaunes au chocolat. Montez les blancs en neige avec une pincée de sel, puis le sucre.",
+      "Incorporez les blancs en trois fois, délicatement. Laissez au moins 3 heures au frais et consommez dans les 24 heures."
+    ]
+  },
+  {
+    "id": "riz-au-lait",
+    "nom": "Riz au lait",
+    "type": "dessert",
+    "preparation": 5,
+    "cuisson": 40,
+    "portions": 4,
+    "ingredients": [
+      "riz-rond 120 g",
+      "lait 80 cl",
+      "sucre 50 g",
+      "cannelle 0.5 cc ?"
+    ],
+    "etapes": [
+      "Portez le lait à frémissement avec la cannelle.",
+      "Versez le riz en pluie et baissez à feu très doux.",
+      "Cuisez 35 à 40 minutes en remuant souvent, jusqu'à ce que ce soit crémeux.",
+      "Ajoutez le sucre en fin de cuisson et laissez tiédir."
+    ]
+  },
+  {
+    "id": "salade-fruits",
+    "nom": "Salade de fruits",
+    "type": "dessert",
+    "preparation": 15,
+    "cuisson": 0,
+    "portions": 4,
+    "ingredients": [
+      "pomme/poire 2",
+      "orange/mandarine 2",
+      "banane 1",
+      "kiwi/raisin/fraise/mangue 2 ?",
+      "citron 0.5",
+      "miel/sucre 1 cs ?"
+    ],
+    "etapes": [
+      "Coupez tous les fruits en morceaux, en retirant les parties abîmées.",
+      "Arrosez aussitôt de jus de citron pour qu'ils ne noircissent pas.",
+      "Ajoutez le miel et mélangez.",
+      "Gardez 30 minutes au frais avant de servir."
+    ]
+  },
+  {
+    "id": "smoothie-vert",
+    "nom": "Smoothie aux fruits mûrs",
+    "type": "petit-dejeuner",
+    "preparation": 5,
+    "cuisson": 0,
+    "portions": 2,
+    "ingredients": [
+      "banane 1",
+      "framboise/fraise/mangue/peche 150 g",
+      "yaourt/lait-coco 1",
+      "lait/jus-orange 15 cl"
+    ],
+    "etapes": [
+      "Coupez les fruits en morceaux.",
+      "Mixez tous les ingrédients pendant 1 minute.",
+      "Ajoutez un peu de lait si c'est trop épais.",
+      "Buvez aussitôt."
+    ]
+  },
+  {
+    "id": "fondue-poireaux-oeufs",
+    "nom": "Fondue de poireaux et œufs mollets",
+    "type": "plat",
+    "preparation": 10,
+    "cuisson": 20,
+    "portions": 2,
+    "ingredients": [
+      "poireau 3",
+      "oeuf 4",
+      "creme 10 cl",
+      "moutarde 1 cc",
+      "beurre/huile 20 g",
+      "pain 100 g ?",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Lavez les poireaux et émincez-les. Faites-les fondre 15 minutes à couvert dans le beurre.",
+      "Plongez les œufs 6 minutes dans l'eau bouillante, puis refroidissez-les et écalez-les.",
+      "Ajoutez la crème et la moutarde aux poireaux, salez et poivrez.",
+      "Répartissez les poireaux, posez les œufs dessus et servez avec du pain grillé."
+    ]
+  },
+  {
+    "id": "poelee-restes",
+    "nom": "Poêlée de fin de semaine",
+    "type": "plat",
+    "preparation": 10,
+    "cuisson": 18,
+    "portions": 2,
+    "ingredients": [
+      "pomme-de-terre/patate-douce 400 g",
+      "carotte/courgette/brocoli/chou/haricot-vert 200 g",
+      "oignon 1",
+      "saucisse/lardons/chorizo/jambon/tofu 150 g ?",
+      "oeuf 2",
+      "herbes-provence 1 cc",
+      "huile 2 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Coupez les pommes de terre en petits dés et faites-les dorer 10 minutes à couvert dans l'huile.",
+      "Ajoutez l'oignon, les légumes en morceaux et la viande. Faites sauter 8 minutes, jusqu'à ce que tout soit cuit.",
+      "Assaisonnez avec les herbes, du sel et du poivre.",
+      "Terminez par un œuf au plat sur chaque assiette."
+    ]
+  },
+  {
+    "id": "polenta-champignons",
+    "nom": "Polenta crémeuse aux champignons",
+    "type": "plat",
+    "preparation": 5,
+    "cuisson": 20,
+    "portions": 2,
+    "ingredients": [
+      "polenta 100 g",
+      "champignon 250 g",
+      "lait 20 cl",
+      "parmesan/comte/emmental 40 g",
+      "ail 1 gousse",
+      "beurre/huile 20 g",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Faites dorer les champignons émincés 8 minutes dans la moitié du beurre avec l'ail.",
+      "Portez le lait et 25 cl d'eau à ébullition avec du sel. Versez la polenta en pluie en fouettant.",
+      "Remuez à feu doux le temps indiqué sur le paquet, 5 à 10 minutes.",
+      "Ajoutez le fromage et le reste de beurre, puis couvrez de champignons."
+    ]
+  },
+  {
+    "id": "chou-saute-saucisses",
+    "nom": "Chou braisé aux saucisses",
+    "type": "plat",
+    "preparation": 10,
+    "cuisson": 35,
+    "portions": 4,
+    "saison": "hiver",
+    "ingredients": [
+      "chou 700 g",
+      "saucisse 4",
+      "pomme-de-terre 500 g",
+      "oignon 1",
+      "moutarde 1 cs ?",
+      "huile 1 cs",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Faites dorer les saucisses 6 minutes dans l'huile, puis réservez.",
+      "Faites revenir l'oignon et le chou émincés 5 minutes dans la même cocotte.",
+      "Ajoutez les pommes de terre en morceaux et 20 cl d'eau, puis posez les saucisses.",
+      "Couvrez et cuisez 25 minutes. Servez avec la moutarde."
+    ]
+  },
+  {
+    "id": "haricots-verts-ail",
+    "nom": "Haricots verts sautés à l'ail et aux amandes",
+    "type": "plat",
+    "preparation": 10,
+    "cuisson": 15,
+    "portions": 2,
+    "ingredients": [
+      "haricot-vert 400 g",
+      "ail 2 gousse",
+      "amande 30 g ?",
+      "oeuf 2 ?",
+      "huile 2 cs",
+      "citron 0.25 ?",
+      "sel",
+      "poivre"
+    ],
+    "etapes": [
+      "Équeutez les haricots et cuisez-les 8 à 10 minutes à l'eau bouillante salée. Ils doivent être tendres.",
+      "Égouttez-les et passez-les sous l'eau froide.",
+      "Faites dorer l'ail et les amandes 1 minute dans l'huile, ajoutez les haricots et sautez 3 minutes.",
+      "Ajoutez un trait de citron et servez avec un œuf dur ou au plat."
+    ]
+  },
+  {
+    "id": "cake-sale",
+    "nom": "Cake salé du frigo",
+    "type": "plat",
+    "preparation": 15,
+    "cuisson": 45,
+    "portions": 6,
+    "ingredients": [
+      "farine 200 g",
+      "oeuf 3",
+      "lait 12 cl",
+      "huile 6 cs",
+      "levure 1 sachet",
+      "emmental/comte/feta 100 g",
+      "jambon/lardons/chorizo/olive 120 g",
+      "tomate/courgette/poivron 1 ?",
+      "poivre"
+    ],
+    "etapes": [
+      "Préchauffez le four à 180 °C.",
+      "Mélangez les œufs, le lait et l'huile, puis la farine et la levure.",
+      "Ajoutez le fromage, la garniture en dés (lardons déjà dorés) et les légumes bien égouttés.",
+      "Versez dans un moule à cake et enfournez 45 minutes."
+    ]
+  },
+  {
+    "id": "houmous-maison",
+    "nom": "Houmous maison",
+    "type": "apero",
+    "preparation": 10,
+    "cuisson": 0,
+    "portions": 4,
+    "ingredients": [
+      "pois-chiche 240 g",
+      "sesame/yaourt 2 cs",
+      "citron 1",
+      "ail 1 gousse",
+      "cumin 1 cc",
+      "huile 2 cs",
+      "sel"
+    ],
+    "etapes": [
+      "Rincez les pois chiches et gardez-en quelques-uns pour la décoration.",
+      "Mixez le reste avec le tahin, le jus de citron, l'ail, le cumin et du sel.",
+      "Ajoutez 2 à 4 cuillères d'eau froide jusqu'à obtenir une texture lisse.",
+      "Servez avec un filet d'huile et des bâtonnets de légumes."
+    ]
+  },
+  {
+    "id": "chips-pain",
+    "nom": "Croûtons et chips de pain rassis",
+    "type": "apero",
+    "preparation": 5,
+    "cuisson": 12,
+    "portions": 4,
+    "ingredients": [
+      "pain 200 g",
+      "huile 3 cs",
+      "herbes-provence 1 cc",
+      "ail 1 gousse ?",
+      "sel"
+    ],
+    "etapes": [
+      "Préchauffez le four à 180 °C. Coupez le pain en dés ou en tranches très fines.",
+      "Mélangez avec l'huile, les herbes, l'ail râpé et du sel.",
+      "Étalez sur une plaque sans superposer.",
+      "Enfournez 10 à 12 minutes en remuant à mi-cuisson. Ils se gardent une semaine dans une boîte fermée."
+    ]
+  },
+  {
+    "id": "tzatziki",
+    "nom": "Tzatziki",
+    "type": "apero",
+    "preparation": 10,
+    "cuisson": 0,
+    "portions": 4,
+    "ingredients": [
+      "concombre 1",
+      "yaourt/fromage-blanc 2",
+      "ail 1 gousse",
+      "citron 0.5",
+      "herbes 0.25 bouquet ?",
+      "huile 1 cs",
+      "sel"
+    ],
+    "etapes": [
+      "Râpez le concombre, salez-le et attendez 10 minutes.",
+      "Pressez-le fort pour retirer l'eau.",
+      "Mélangez avec le yaourt, l'ail râpé, le jus de citron et l'huile.",
+      "Ajoutez les herbes et gardez au frais jusqu'au repas."
+    ]
+  }
+]
