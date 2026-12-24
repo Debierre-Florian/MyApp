@@ -56,7 +56,8 @@ type NavProp = NativeStackNavigationProp<RootStackParamList, 'Onboarding'>;
 export default function OnboardingScreen() {
   const navigation = useNavigation<NavProp>();
   const [activeIndex, setActiveIndex] = useState(0);
-  const width = Math.min(useWindowDimensions().width, LARGEUR_MAX);
+  const fenetre = useWindowDimensions();
+  const width = Math.min(fenetre.width, LARGEUR_MAX);
   const flatListRef = useRef<FlatList<Slide>>(null);
 
   const handleScroll = (event: { nativeEvent: { contentOffset: { x: number } } }) => {
@@ -70,7 +71,7 @@ export default function OnboardingScreen() {
   };
 
   const renderItem = ({ item, index }: ListRenderItemInfo<Slide>) => (
-    <View style={[styles.slide, { width }]}>
+    <View style={[styles.slide, { width, height: fenetre.height }]}>
       <Text style={styles.kicker}>{item.kicker}</Text>
       <Text style={styles.title}>
         {item.title}{'\n'}
@@ -100,7 +101,6 @@ export default function OnboardingScreen() {
         keyExtractor={(item) => item.id}
         horizontal
         style={{ flex: 1 }}
-        contentContainerStyle={{ minHeight: '100%' }}
         pagingEnabled
         showsHorizontalScrollIndicator={false}
         onScroll={handleScroll}
@@ -118,8 +118,6 @@ export default function OnboardingScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.cream },
   slide: {
-    minHeight: '100%',
-    flex: 1,
     justifyContent: 'center',
     paddingHorizontal: 32,
     paddingBottom: 80,
